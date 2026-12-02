@@ -12,12 +12,6 @@ function flagEmoji(code) {
   return String.fromCodePoint(a) + String.fromCodePoint(b);
 }
 
-function maskIp(ip) {
-  var p = (ip || "").split(".");
-  if (p.length !== 4) return ip || "-";
-  return p[0] + "." + p[1] + ".••." + p[3];
-}
-
 function riskLabel(r) {
   if (r < 15) return "低风险";
   if (r < 25) return "较低风险";
@@ -97,7 +91,7 @@ function render(info) {
   var flag = info.flag || flagEmoji(info.countryCode);
   var title = (flag ? flag + " " : "") + (info.country || "") + " " + (info.city || "");
   var content =
-    maskIp(info.ip) + "\n" +
+    (info.ip || "-") + "\n" +
     risk + "% " + riskLabel(risk) + "  " + riskBar(risk) + "\n" +
     "属性 " + attr + "\n" +
     "来源 广播 IP\n" +
