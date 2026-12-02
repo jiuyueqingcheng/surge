@@ -8,4 +8,4 @@
 节点检查 = title="节点检查",content="点刷新检测当前节点",icon="globe.asia.australia",icon-color="#6699FF",script-name=节点检查,update-interval=60
 
 [Script]
-节点检查 = type=generic,timeout=15,script-path=node-check.js
+节点检查 = type=generic,timeout=15,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/node-check.js
