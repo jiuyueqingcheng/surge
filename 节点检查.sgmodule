@@ -1,5 +1,5 @@
 #!name=节点检查
-#!desc=检查当前 Surge 节点的出口 IP：国家城市、完整 IP、风险估算、机房属性、ASN、运营商。请求跟随分流规则，换节点后点面板刷新即显示新节点。风险分为本地估算，非权威评分。
+#!desc=检查当前 Surge 节点的出口 IP：国家城市、完整 IP、风险估算、机房属性、ASN、运营商，并测 GitHub / YouTube / Google / Bing 的访问速度。请求跟随分流规则，换节点后点面板刷新即显示新节点。风险分为本地估算，非权威评分。
 #!category=面板
 #!system=ios
 #!author=Muse
@@ -8,4 +8,4 @@
 节点检查 = title="节点检查",content="点刷新检测当前节点",icon="globe.asia.australia",icon-color="#6699FF",script-name=节点检查,update-interval=60
 
 [Script]
-节点检查 = type=generic,timeout=15,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/node-check.js
+节点检查 = type=generic,timeout=30,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/node-check.js

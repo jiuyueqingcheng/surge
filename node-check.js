@@ -71,7 +71,45 @@ function normalizeIpApi(d) {
   };
 }
 
-function render(info) {
+// 并行测 4 个站点的访问耗时（请求跟随分流规则），8 秒内没回来的算超时
+var SPEED_SITES = [
+  { name: "GitHub", url: "https://api.github.com/" },
+  { name: "YouTube", url: "https://www.youtube.com/generate_204" },
+  { name: "Google", url: "https://www.google.com/generate_204" },
+  { name: "Bing", url: "https://www.bing.com/favicon.ico" }
+];
+
+function testSpeed(info) {
+  var results = {};
+  var remaining = SPEED_SITES.length;
+  var finished = false;
+  function finish() {
+    if (finished) return;
+    finished = true;
+    render(info, results);
+  }
+  if (typeof setTimeout === "function") {
+    setTimeout(function () {
+      for (var i = 0; i < SPEED_SITES.length; i++) {
+        if (!results[SPEED_SITES[i].name]) results[SPEED_SITES[i].name] = "超时";
+      }
+      finish();
+    }, 8000);
+  }
+  SPEED_SITES.forEach(function (s) {
+    var t0 = Date.now();
+    $httpClient.get(s.url, function (error, response, data) {
+      if (finished) return;
+      var ms = Date.now() - t0;
+      if (!error && response && response.status < 400) results[s.name] = ms + "ms";
+      else results[s.name] = "失败";
+      remaining--;
+      if (remaining === 0) finish();
+    });
+  });
+}
+
+function render(info, speeds) {
   // 风险估算（本地规则，已在面板注明）：
   // 机房 hosting +35，代理标记 +20，云厂商/机房关键词 +25，
   // 其余 +10 基数。范围 clamp 到 5~95。
@@ -90,6 +128,16 @@ function render(info) {
   var attr = info.hosting === true ? "机房" : (info.hosting === false ? "住宅" : "机房");
   var flag = info.flag || flagEmoji(info.countryCode);
   var title = (flag ? flag + " " : "") + (info.country || "") + " " + (info.city || "");
+  var speedLines = "";
+  if (speeds) {
+    var order = ["GitHub", "YouTube", "Google", "Bing"];
+    var parts = [];
+    var i;
+    for (i = 0; i < order.length; i++) {
+      parts.push(order[i] + " " + (speeds[order[i]] || "超时"));
+    }
+    speedLines = "\n测速\n" + parts.join("\n");
+  }
   var content =
     (info.ip || "-") + "\n" +
     risk + "% " + riskLabel(risk) + "  " + riskBar(risk) + "\n" +
@@ -98,7 +146,7 @@ function render(info) {
     "ASN " + asn + "\n" +
     "运营商 " + (info.isp || "-") + "\n" +
     "检测 跟随分流规则 · " + hh + ":" + mm + "\n" +
-    "风险为本地估算，非权威评分";
+    "风险为本地估算，非权威评分" + speedLines;
 
   $done({
     title: title,
@@ -114,7 +162,7 @@ function tryIpApi() {
     var info = null;
     try { info = normalizeIpApi(JSON.parse(data)); } catch (e) { info = null; }
     if (!info) { fail("返回解析失败"); return; }
-    render(info);
+    testSpeed(info);
   });
 }
 
@@ -122,7 +170,7 @@ $httpClient.get("https://ipwho.is/", function (error, response, data) {
   if (!error && response && response.status === 200) {
     var info = null;
     try { info = normalizeIpwho(JSON.parse(data)); } catch (e) { info = null; }
-    if (info) { render(info); return; }
+    if (info) { testSpeed(info); return; }
   }
   tryIpApi();
 });
