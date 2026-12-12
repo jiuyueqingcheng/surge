@@ -1,0 +1,12 @@
+#!name=签到汇总面板
+#!desc=TG 面板 + 星璇 + MiniApp + 网页签到精简汇总（数据来自自建接口 checkin.168434.xyz）
+#!system=ios
+#!category=Panels
+#!arguments=token
+#!arguments-desc=token：签到汇总接口的访问 token
+
+[Script]
+checkin-panel = type=generic,timeout=15,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/checkin.js,script-update-interval=3600,argument={{{token}}}
+
+[Panel]
+CheckinPanel = title="签到汇总",content="加载中…",style=info,script-name=checkin-panel,update-interval=300
