@@ -1,0 +1,26 @@
+#!name=今日水印相机广告净化
+#!desc=今日水印相机（专业版 3.0.186）：全局关广告开关 + TopOn / 百度 / 快手 / CLL 广告请求拦截。（由 QX 规则转换，原作者 ZenmoFeiShi）
+#!author=ZenmoFeiShi（Surge 转换）
+#!category=去广告
+
+[Script]
+xhey-ad-clean-1 = type=http-response,pattern=^https?:\/\/abtest-tx-beijing-01\.saas\.sensorsdata\.cn\/api\/v2\/abtest\/online\/results\?project-key=(?:0E6053C30A799D63EFA48959776B2EE2EDC81359|EE39C73914ED208E6EBE24A7333CAF5C3FE2E89D),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/xhey-ad-clean.js,timeout=30
+xhey-ad-clean-2 = type=http-request,pattern=^https?:\/\/(?:api|da|tk|adx)\.anythinktech\.com\/,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
+xhey-ad-clean-3 = type=http-request,pattern=^https?:\/\/api\.toponadss\.com\/,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
+xhey-ad-clean-4 = type=http-request,pattern=^https?:\/\/mobads(?:-logs)?\.baidu\.com\/,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
+xhey-ad-clean-5 = type=http-request,pattern=^https?:\/\/mobads-pre-config\.(?:bj|cdn)\.bcebos\.com\/,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
+xhey-ad-clean-6 = type=http-request,pattern=^https?:\/\/open\.e\.kuaishou\.(?:com|cn)\/,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
+xhey-ad-clean-7 = type=http-request,pattern=^https?:\/\/stage2\.chelaile\.net\.cn\/sdk,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
+xhey-ad-clean-8 = type=http-request,pattern=^https?:\/\/ad\.xhey\.top\/next\/(?:app\/adx\/|promote\/operation\/appstart\/adx\/|ad\/event\/track\/).*,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
+xhey-ad-clean-9 = type=http-request,pattern=^https?:\/\/39\.108\.85\.131\/next\/(?:ios\/config\/cache|promote\/operation\/config\/get\/cache)(?:\?.*)?$,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
+xhey-ad-clean-10 = type=http-request,pattern=^https?:\/\/sdk\.1rtb\.net\/sdk\/(?:config\/v2a|req_ad)(?:\?.*)?$,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
+xhey-ad-clean-11 = type=http-request,pattern=^https?:\/\/adx-strategy-api-cn\.statisticslinks\.com\/sdk\/pl_strategy(?:\?.*)?$,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
+xhey-ad-clean-12 = type=http-request,pattern=^https?:\/\/adx-micro\.statisticslinks\.com\/http_bid(?:\?.*)?$,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
+xhey-ad-clean-13 = type=http-request,pattern=^https?:\/\/da\.statisticslinks\.com\/v1\/open\/da(?:\?.*)?$,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
+xhey-ad-clean-14 = type=http-request,pattern=^https?:\/\/tk\.statisticslinks\.com\/v2\/open\/a_tk(?:\?.*)?$,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
+xhey-ad-clean-15 = type=http-request,pattern=^https?:\/\/sdkquic\.e\.qq\.com\/launch(?:\?.*)?$,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
+xhey-ad-clean-16 = type=http-request,pattern=^https?:\/\/als\.baidu\.com\/clog\/glog(?:\?.*)?$,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
+xhey-ad-clean-17 = type=http-response,pattern=^https?:\/\/jt-sdk-ios\.oss-cn-beijing\.aliyuncs\.com\/iOSConfig\.txt(?:\?.*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/main/xhey-ad-clean.js,timeout=30
+
+[MITM]
+hostname = %APPEND% abtest-tx-beijing-01.saas.sensorsdata.cn, api.anythinktech.com, da.anythinktech.com, tk.anythinktech.com, adx.anythinktech.com, api.toponadss.com, mobads.baidu.com, mobads-logs.baidu.com, mobads-pre-config.bj.bcebos.com, mobads-pre-config.cdn.bcebos.com, open.e.kuaishou.com, open.e.kuaishou.cn, stage2.chelaile.net.cn, ad.xhey.top, 39.108.85.131, sdk.1rtb.net, adx-strategy-api-cn.statisticslinks.com, adx-micro.statisticslinks.com, da.statisticslinks.com, tk.statisticslinks.com, sdkquic.e.qq.com, als.baidu.com, jt-sdk-ios.oss-cn-beijing.aliyuncs.com

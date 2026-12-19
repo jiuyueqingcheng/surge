@@ -1,0 +1,18 @@
+#!name=途虎养车净化
+#!desc=营销弹窗与横幅、门店 Tab、个人中心模块精简。（由 QX 规则转换，原作者 ZenmoFeiShi）
+#!author=ZenmoFeiShi（Surge 转换）
+#!category=去广告
+
+[Script]
+TH-1 = type=http-request,pattern=^https:\/\/mkt-gateway\.tuhu\.cn\/mkt-scene-marketing-service\/api\/scene\/queryScheme,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+TH-2 = type=http-request,pattern=^https:\/\/mkt-gateway\.tuhu\.cn\/mkt-push-message-box\/banner\/cms\/getIndexBanner,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+TH-3 = type=http-request,pattern=^https:\/\/cl-gateway\.tuhu\.cn\/cl-common-api\/api\/personalCenter\/getAutoSuperConfig,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+TH-4 = type=http-request,pattern=^https:\/\/mkt-gateway\.tuhu\.cn\/mkt-cms\/circle\/recommend\/v3,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+TH-5 = type=http-request,pattern=^https:\/\/mkt-gateway\.tuhu\.cn\/mlp-product-search-api\/search\/helper\/defaultAndHotWord,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+
+[Body Rewrite]
+http-response-jq ^https:\/\/cl-gateway\.tuhu\.cn\/cl-shop-api\/shopTab\/getModuleForC 'del(.data.bannersList) | .data.cmsList |= map(select(.bottomMargin != 12))'
+http-response-jq ^https:\/\/cl-gateway\.tuhu\.cn\/cl-common-api\/api\/personalCenter\/getCmsModuleList '.data.cmsList |= map(select(.moduleTypeId != 90 and .moduleTypeId != 17 and .moduleTypeId != 13 and .moduleTypeId != 35 and .moduleTypeId != 10 and .moduleTypeId != 7 and .mainTitle != "保养超值卡" and .mainTitle != "特价团购" and .mainTitle != "合作加盟" and .mainTitle != "抖音团购券兑换" and .mainTitle != "集团客户" and .mainTitle != "美团兑换" and .mainTitle != "评价途虎"))'
+
+[MITM]
+hostname = %APPEND% mkt-gateway.tuhu.cn, cl-gateway.tuhu.cn

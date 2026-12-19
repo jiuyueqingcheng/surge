@@ -1,0 +1,13 @@
+#!name=顺丰净化
+#!desc=顺丰 App 净化：广告与推荐位、积分商城横幅、视频标签。（由 QX 规则转换，原作者 ZenmoFeiShi）
+#!author=ZenmoFeiShi（Surge 转换）
+#!category=去广告
+
+[Script]
+SF-1 = type=http-request,pattern=^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-video\/video\/app\/video\/labelClusterList,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+SF-2 = type=http-request,pattern=^https:\/\/ucmp\.sf-express\.com\/proxy\/esgcempcore\/memberGoods\/pointMallService\/goodsList,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+SF-3 = type=http-request,pattern=^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/ad\/queryInfoFlow,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+SF-4 = type=http-request,pattern=^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/bms\/queryRecommend,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+
+[MITM]
+hostname = %APPEND% ucmp.sf-express.com, ccsp-egmas.sf-express.com

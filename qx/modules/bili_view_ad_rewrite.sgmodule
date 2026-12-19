@@ -1,0 +1,21 @@
+#!name=B站 gRPC 数据包净化
+#!desc=过滤视频推荐广告、搜索预填词和热门页推荐。（由 QX 规则转换，原作者 ZenmoFeiShi）
+#!author=ZenmoFeiShi（Surge 转换）
+#!category=去广告
+
+[Script]
+bili_view_ad_rewrite-1 = type=http-response,pattern=^https:\/\/app\.bilibili\.com\/bilibili\.app\.viewunite\.v1\.View\/View$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/bili_view_ad.js,timeout=30
+bili_view_ad_rewrite-2 = type=http-response,pattern=^https:\/\/app\.bilibili\.com\/bilibili\.app\.playerunite\.v1\.Player\/PlayViewUnite$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/bili_view_ad.js,timeout=30
+bili_view_ad_rewrite-3 = type=http-response,pattern=^https:\/\/app\.bilibili\.com\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/bili_view_ad.js,timeout=30
+bili_view_ad_rewrite-4 = type=http-response,pattern=^https:\/\/app\.bilibili\.com\/bilibili\.app\.show\.v1\.Popular\/Index$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/bili_view_ad.js,timeout=30
+bili_view_ad_rewrite-5 = type=http-response,pattern=^https:\/\/app\.bilibili\.com\/bilibili\.app\.dynamic\.v2\.Dynamic\/DynAll$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/bili_view_ad.js,timeout=30
+bili_view_ad_rewrite-6 = type=http-request,pattern=^https:\/\/cm\.bilibili\.com\/cm\/api\/(conversion|fees)\/,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+bili_view_ad_rewrite-7 = type=http-request,pattern=^https:\/\/dataflow\.biliapi\.com\/log\/pbmobile\/,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-200,timeout=10
+bili_view_ad_rewrite-8 = type=http-request,pattern=^https:\/\/api-pt\.chuangyuejoy\.com\/ad\/,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+
+[Body Rewrite]
+http-response-jq ^https?:\/\/api\.bilibili\.com\/x\/vip\/window\/list\? '.data.list = []'
+http-response-jq ^https?:\/\/api\.bilibili\.com\/x\/vip\/web\/vip_center\/(v2|modules) '.data.benefits = [] | .data.welfare = null | .data.free_welfare = null | .data.draw_cards_welfare = null | .data.draw_cards_welfare_v2 = null'
+
+[MITM]
+hostname = %APPEND% *bili*, api-pt.chuangyuejoy.com

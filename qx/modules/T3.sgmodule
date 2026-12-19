@@ -1,0 +1,27 @@
+#!name=T3 出行净化
+#!desc=广告弹窗、推送、负一屏、首页菜单精简。（由 QX 规则转换，原作者 ZenmoFeiShi）
+#!author=ZenmoFeiShi（Surge 转换）
+#!category=去广告
+
+[Script]
+T3-1 = type=http-request,pattern=^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/ad\/act\/v1\/notoken\/popup,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+T3-2 = type=http-request,pattern=^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/ad\/act\/v1\/notoken\/negativeScreen,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+T3-3 = type=http-request,pattern=^https:\/\/passenger\.t3go\.cn(:\d+)?\/open-app-api\/api\/intime\/push\/offline\/pull,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+T3-4 = type=http-request,pattern=^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/ad\/act\/v1\/notoken\/addressUp,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+T3-5 = type=http-request,pattern=^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/v1\/ad\/getNotices,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+T3-6 = type=http-request,pattern=^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/notoken\/api\/v1\/resource\/getPageSceneListData,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+T3-7 = type=http-request,pattern=^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/v1\/resource\/getTripRemind,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+T3-8 = type=http-request,pattern=^https:\/\/passenger\.t3go\.cn(:\d+)?\/common-app-api\/api\/passenger\/v1\/getCardInfo,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+T3-9 = type=http-request,pattern=^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/v3\/resource\/bottom,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+T3-10 = type=http-request,pattern=^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-app-api\/notoken\/api\/home\/v\d\/leftmenu,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+T3-11 = type=http-request,pattern=^http:\/\/.+\/resolve,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
+
+[Body Rewrite]
+http-response-jq ^https:\/\/passenger\.t3go\.cn(:\d+)?\/solution-passenger-api\/notoken\/trip\/api\/solution\/passenger\/open\/getHomeMenuList '.data.baseMenuList |= map(select(.menuId == "100001" or .menuId == "100018" or .menuId == "100046")) | .data.subMenuList = []'
+http-response-jq ^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/notoken\/api\/v\d\/ad\/getNegativescreen '.data = null'
+http-response-jq ^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/notoken\/api\/v\d\/ad\/getActivityPopup '.data = null'
+http-response-jq ^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/notoken\/api\/v\d\/ad\/getNotices '.data = null'
+http-response-jq ^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/notoken\/api\/v\d\/resourceLocation\/floating '.data = null'
+
+[MITM]
+hostname = %APPEND% *.t3go.cn, 124.71.144.189, 123.60.34.69, 121.36.220.180, 121.37.134.39

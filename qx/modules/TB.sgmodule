@@ -1,0 +1,24 @@
+#!name=百度贴吧净化
+#!desc=聊天订阅、搜索发现、直播 Feed、侧边栏与用户资料。（由 QX 规则转换，原作者 ZenmoFeiShi）
+#!author=ZenmoFeiShi（Surge 转换）
+#!category=去广告
+
+[Script]
+TB-1 = type=http-request,pattern=^https:\/\/tiebac\.baidu\.com\/c\/u\/chat\/getChatSubscriptionList,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+TB-2 = type=http-request,pattern=^https:\/\/tiebac\.baidu\.com\/c\/f\/search\/discover,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+TB-3 = type=http-request,pattern=^https:\/\/tiebac\.baidu\.com\/c\/f\/forum\/forumGuide,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+TB-8 = type=http-response,pattern=^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/(c\/f\/(frs\/(page|threadlist|generalTabList)|pb\/page|excellent\/personalized)$|tiebaads\/commonbatch|c\/s\/sync$),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,argument=https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-json.js,timeout=30
+TB-9 = type=http-response,pattern=^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/c\/f\/(frs\/(page|threadlist|generalTabList)|pb\/page|excellent\/personalized)\?cmd,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,argument=https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-proto.js,timeout=30
+
+[Rule]
+DOMAIN,afd.baidu.com,REJECT
+DOMAIN,mobads.baidu.com,REJECT
+
+[Body Rewrite]
+http-response-jq ^https:\/\/tiebac\.baidu\.com\/livefeed\/feed 'del(.data.banner.items)'
+http-response-jq ^https:\/\/tiebac\.baidu\.com\/c\/f\/sidebar\/home 'del(.vip_banner, .tools)'
+http-response-jq ^https:\/\/tiebac\.baidu\.com\/c\/u\/user\/profile 'del(.banner, .duxiaoman_entry, .recom_naws_list, .vip_banner, .namoaixud_entry, .user.user_growth, .zone_info[1].commerce, .zone_info[2].banner, .zone_info[0].common_func, .zone_info[3].game, .zone_info[4].auxiliary_func) | .custom_grid |= map(select(.type != 60 and .type != 53 and .type != 58 and .type != 50 and .type != 10 and .type != 64 and .type != 51 and .type != 52 and .type != 55 and .type != 57 and .type != 62))'
+http-response-jq ^https:\/\/tieba\.baidu\.com\/c\/f\/frs\/frsBottom 'del(.card_activity.small_card, .card_activity.big_card, .ai_chatroom_guide)'
+
+[MITM]
+hostname = %APPEND% tieba.baidu.com, tiebac.baidu.com

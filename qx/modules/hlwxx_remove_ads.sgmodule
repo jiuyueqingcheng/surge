@@ -1,0 +1,26 @@
+#!name=黑料不打烊净化
+#!desc=开屏与播放前广告、页面元素清理（15 条规则）。（由 QX 规则转换，原作者 ZenmoFeiShi）
+#!author=ZenmoFeiShi（Surge 转换）
+#!category=去广告
+
+[Script]
+hlwxx_remove_ads-2 = type=http-response,pattern=^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/statistics|uploads\/),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/hlwxx_remove_ads.js,timeout=30
+hlwxx_remove_ads-4 = type=http-response,pattern=^https?:\/\/(?:www\.)?97baoliao\.com\/(?!usr\/|storage\/|api\/|favicon\.ico),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/hlwxx_remove_ads.js,timeout=30
+hlwxx_remove_ads-5 = type=http-request,pattern=^https?:\/\/(?:www\.)?97baoliao\.com\/storage\/static\/popup-feed\.json(?:\?.*)?$,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+hlwxx_remove_ads-6 = type=http-request,pattern=^https?:\/\/(?:www\.)?97baoliao\.com\/usr\/plugins\/AiSuite\/assets\/js\/adfloat\.js(?:\?.*)?$,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
+hlwxx_remove_ads-7 = type=http-request,pattern=^https?:\/\/(?:www\.)?97baoliao\.com\/usr\/themes\/Mirages\/js\/7\.10\.0\/bottom_ad_poll\.js(?:\?.*)?$,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
+hlwxx_remove_ads-8 = type=http-request,pattern=^https?:\/\/stats\.kwvprfcr\.xyz,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
+hlwxx_remove_ads-9 = type=http-request,pattern=^https?:\/\/mc\.yandex\.ru,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
+hlwxx_remove_ads-10 = type=http-request,pattern=^https?:\/\/api1\.cghhqca\.cc\/api\/eventTracking,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+hlwxx_remove_ads-11 = type=http-request,pattern=^https?:\/\/api\.shuifeng\.cc\/api\/eventTracking,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+hlwxx_remove_ads-12 = type=http-request,pattern=^https?:\/\/ads\.zyudkkup\.com\/api\/eventTracking,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+hlwxx_remove_ads-13 = type=http-request,pattern=^https?:\/\/static\.cloudflareinsights\.com\/beacon,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
+hlwxx_remove_ads-14 = type=http-request,pattern=^https?:\/\/(?:www\.)?googletagmanager\.com\/(?:gtag\/js|gtm\.js)(?:\?.*)?$,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
+hlwxx_remove_ads-15 = type=http-request,pattern=^https?:\/\/(?:www\.)?google-analytics\.com\/,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
+
+[Header Rewrite]
+http-request ^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/statistics|uploads\/) header-replace Accept-Encoding identity
+http-request ^https?:\/\/(?:www\.)?97baoliao\.com\/(?!usr\/|storage\/|api\/|favicon\.ico) header-replace Accept-Encoding identity
+
+[MITM]
+hostname = %APPEND% *heiliao*, *hlwxx*, *hlcx*, *97baoliao*, stats.kwvprfcr.xyz, mc.yandex.ru, api1.cghhqca.cc, api.shuifeng.cc, ads.zyudkkup.com, static.cloudflareinsights.com, *.googletagmanager.com, *.google-analytics.com

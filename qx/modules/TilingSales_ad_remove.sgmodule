@@ -1,0 +1,32 @@
+#!name=瓜子影视净化
+#!desc=广告与页面元素清理（23 条规则）。（由 QX 规则转换，原作者 ZenmoFeiShi）
+#!author=ZenmoFeiShi（Surge 转换）
+#!category=去广告
+
+[Script]
+TilingSales_ad_remove-1 = type=http-request,pattern=^https?:\/\/[\w.-]+\/App\/Ad\/splashInfo,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+TilingSales_ad_remove-2 = type=http-request,pattern=^https?:\/\/[\w.-]+\/App\/Ad\/noticeInfo,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+TilingSales_ad_remove-3 = type=http-request,pattern=^https?:\/\/[\w.-]+\/App\/IndexList\/homeFloatAd,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+TilingSales_ad_remove-4 = type=http-request,pattern=^https?:\/\/[\w.-]+\/App\/Ad\/activityInfo,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+TilingSales_ad_remove-5 = type=http-request,pattern=^https?:\/\/[\w.-]+\/App\/Ad\/skitAdInfo,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+TilingSales_ad_remove-6 = type=http-request,pattern=^https?:\/\/[\w.-]+\/App\/Ad\/countPopTotal,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+TilingSales_ad_remove-7 = type=http-request,pattern=^https?:\/\/[\w.-]+\/App\/Ad\/barsUserAdInfo,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+TilingSales_ad_remove-8 = type=http-request,pattern=^https?:\/\/[\w.-]+\/App\/ad\/config,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+TilingSales_ad_remove-9 = type=http-request,pattern=^https?:\/\/[\w.-]+\/App\/Ad\/vajraInfo,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+TilingSales_ad_remove-10 = type=http-request,pattern=^https?:\/\/[\w.-]+\/App\/Ad\/bannerInfo,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+TilingSales_ad_remove-11 = type=http-request,pattern=^https?:\/\/[\w.-]+\/App\/Ad\/bardCacheAdInfo,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+TilingSales_ad_remove-12 = type=http-request,pattern=^https?:\/\/[\w.-]+\/App\/Ad\/barsIndexAdInfo,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+TilingSales_ad_remove-13 = type=http-request,pattern=^https?:\/\/[\w.-]+\/App\/Ad\/comicAdInfo,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+TilingSales_ad_remove-14 = type=http-request,pattern=^https?:\/\/[\w.-]+\/App\/Ad\/liveEventAdInfo,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+TilingSales_ad_remove-15 = type=http-request,pattern=^https?:\/\/[\w.-]+\/App\/Ad\/novelAdInfo,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+TilingSales_ad_remove-16 = type=http-request,pattern=^https?:\/\/[\w.-]+\/App\/Ad\/sportAdInfo,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+TilingSales_ad_remove-17 = type=http-request,pattern=^https?:\/\/[\w.-]+\/App\/Resource\/CommentAd\/show,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
+TilingSales_ad_remove-18 = type=http-response,pattern=^https?:\/\/[\w.-]+\/App\/Resource\/Config\/getNav,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/TilingSales_getNav.js,timeout=30
+TilingSales_ad_remove-19 = type=http-response,pattern=^https?:\/\/[\w.-]+\/App\/Ad\/barsPlayAdInfo,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/TilingSales_getNav.js,timeout=30
+TilingSales_ad_remove-20 = type=http-response,pattern=^https?:\/\/[\w.-]+\/App\/Ad\/playAdInfo,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/TilingSales_getNav.js,timeout=30
+TilingSales_ad_remove-21 = type=http-response,pattern=^https?:\/\/[\w.-]+\/App\/IndexPlay\/vodAdvertisement,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/TilingSales_getNav.js,timeout=30
+TilingSales_ad_remove-22 = type=http-response,pattern=^https?:\/\/[\w.-]+\/App\/Resource\/Vod\/showOne,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/TilingSales_getNav.js,timeout=30
+TilingSales_ad_remove-23 = type=http-response,pattern=^https?:\/\/[\w.-]+\/App\/Resource\/Vod\/vurlDetail,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/TilingSales_getNav.js,timeout=30
+
+[MITM]
+hostname = %APPEND% api.mxtxqe.com, api.sef5w7.com, sdapi.u4gdp3.com, sdapi.4zu76s.com, sdapi.re3k7n.com, api.xqe4cxu.com, api.syq8gvw.com, api.zjypp7x.com, apinew.n3yje.icu, apinew.8hpt2duq.com, apinew.fzmfbdmg.com, api.7gmsut2m.com, api.gq89em.com
