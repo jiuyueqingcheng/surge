@@ -1,4 +1,7 @@
 # surge
+
+> 📚 [QX 规则库（Surge 版）](https://surge.168434.xyz/qx/) — 49 条规则，点击直接导入 Surge
+
 Surge 模块
 
 ## 节点检查
