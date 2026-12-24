@@ -1,6 +1,7 @@
 [
  {
   "file": "qqmusic.sgmodule",
+  "loon": "qqmusic.plugin",
   "name": "QQ音乐 签到与金币领奖",
   "category": "签到",
   "schedule": "每 5 分钟",
@@ -11,6 +12,7 @@
  },
  {
   "file": "pdd.sgmodule",
+  "loon": "pdd.plugin",
   "name": "拼多多打卡（自动获取 CK）",
   "category": "签到",
   "schedule": "每天 08:18",
@@ -21,6 +23,7 @@
  },
  {
   "file": "chinaMobile.sgmodule",
+  "loon": "chinaMobile.plugin",
   "name": "中国移动 App 净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -31,6 +34,7 @@
  },
  {
   "file": "XClean.sgmodule",
+  "loon": "XClean.plugin",
   "name": "XClean X 网页净化与自动翻译",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -41,6 +45,7 @@
  },
  {
   "file": "wanxiaoneng.sgmodule",
+  "loon": "wanxiaoneng.plugin",
   "name": "皖小能/芜湖充换电 签到",
   "category": "签到",
   "schedule": "每天 08:35",
@@ -51,6 +56,7 @@
  },
  {
   "file": "wytc.sgmodule",
+  "loon": "wytc.plugin",
   "name": "芜优停车 签到与积分任务",
   "category": "签到",
   "schedule": "每天 09:05",
@@ -61,6 +67,7 @@
  },
  {
   "file": "wetalk.sgmodule",
+  "loon": "wetalk.plugin",
   "name": "WeTalk 签到与视频奖励",
   "category": "签到",
   "schedule": "每天 08:55",
@@ -71,6 +78,7 @@
  },
  {
   "file": "pingme.sgmodule",
+  "loon": "pingme.plugin",
   "name": "PingMe 签到+视频奖励",
   "category": "签到",
   "schedule": "每天 08:25",
@@ -81,6 +89,7 @@
  },
  {
   "file": "laoniangjiu.sgmodule",
+  "loon": "laoniangjiu.plugin",
   "name": "老娘舅中式快餐 签到与积分商城",
   "category": "签到",
   "schedule": "每 2 小时 10 分",
@@ -91,6 +100,7 @@
  },
  {
   "file": "guoquan.sgmodule",
+  "loon": "guoquan.plugin",
   "name": "锅圈食汇 签到与积分任务",
   "category": "签到",
   "schedule": "每天 08:20",
@@ -101,6 +111,7 @@
  },
  {
   "file": "Didichuxing.sgmodule",
+  "loon": "Didichuxing.plugin",
   "name": "滴滴出行净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -111,16 +122,18 @@
  },
  {
   "file": "Youtube.sgmodule",
+  "loon": "Youtube.plugin",
   "name": "YouTube 自动增强",
   "category": "工具",
   "schedule": "视频与工具",
   "desc": "去广告、自动最高画质、Shorts 与首页推荐过滤、原生简体字幕与双通道翻译（百度优先 / GLM 后台补全）。",
-  "update": "2026-12-23",
+  "update": "2026-12-16",
   "rules": 13,
   "cron": 1
  },
  {
   "file": "xxcd.sgmodule",
+  "loon": "xxcd.plugin",
   "name": "星星充电 签到与任务",
   "category": "签到",
   "schedule": "每天 08:50",
@@ -131,6 +144,7 @@
  },
  {
   "file": "laichong.sgmodule",
+  "loon": "laichong.plugin",
   "name": "莱充 签到与视频任务",
   "category": "签到",
   "schedule": "每天 08:45",
@@ -141,6 +155,7 @@
  },
  {
   "file": "nio.sgmodule",
+  "loon": "nio.plugin",
   "name": "蔚来 签到与惊喜商城",
   "category": "签到",
   "schedule": "每天 08:40",
@@ -151,6 +166,7 @@
  },
  {
   "file": "helloobike.sgmodule",
+  "loon": "helloobike.plugin",
   "name": "哈啰净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -161,6 +177,7 @@
  },
  {
   "file": "Pinduoduo.sgmodule",
+  "loon": "Pinduoduo.plugin",
   "name": "拼多多净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -171,6 +188,7 @@
  },
  {
   "file": "TxvideoAD.sgmodule",
+  "loon": "TxvideoAD.plugin",
   "name": "腾讯视频净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -181,6 +199,7 @@
  },
  {
   "file": "txsports-ad-clean.sgmodule",
+  "loon": "txsports-ad-clean.plugin",
   "name": "腾讯体育净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -191,6 +210,7 @@
  },
  {
   "file": "xhey-ad-clean.sgmodule",
+  "loon": "xhey-ad-clean.plugin",
   "name": "今日水印相机广告净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -201,6 +221,7 @@
  },
  {
   "file": "MT.sgmodule",
+  "loon": "MT.plugin",
   "name": "美团 App 净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -211,6 +232,7 @@
  },
  {
   "file": "hlwxx_remove_ads.sgmodule",
+  "loon": "hlwxx_remove_ads.plugin",
   "name": "黑料不打烊净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -221,6 +243,7 @@
  },
  {
   "file": "TilingSales_ad_remove.sgmodule",
+  "loon": "TilingSales_ad_remove.plugin",
   "name": "瓜子影视净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -231,6 +254,7 @@
  },
  {
   "file": "hongze.sgmodule",
+  "loon": "hongze.plugin",
   "name": "洪泽论坛 签到（多账号）",
   "category": "签到",
   "schedule": "每天 01:08",
@@ -241,6 +265,7 @@
  },
  {
   "file": "calshot.sgmodule",
+  "loon": "calshot.plugin",
   "name": "CalShot 每日打卡",
   "category": "签到",
   "schedule": "每天 08:01",
@@ -251,6 +276,7 @@
  },
  {
   "file": "mixc.sgmodule",
+  "loon": "mixc.plugin",
   "name": "一点万象 签到",
   "category": "签到",
   "schedule": "每天 00:01",
@@ -261,6 +287,7 @@
  },
  {
   "file": "migu_vip_share.sgmodule",
+  "loon": "migu_vip_share.plugin",
   "name": "咪咕视频解锁会员",
   "category": "会员",
   "schedule": "会员解锁",
@@ -271,6 +298,7 @@
  },
  {
   "file": "mgtv_vip.sgmodule",
+  "loon": "mgtv_vip.plugin",
   "name": "芒果 TV 解锁会员",
   "category": "会员",
   "schedule": "会员解锁",
@@ -281,6 +309,7 @@
  },
  {
   "file": "bili_view_ad_rewrite.sgmodule",
+  "loon": "bili_view_ad_rewrite.plugin",
   "name": "B站 gRPC 数据包净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -291,6 +320,7 @@
  },
  {
   "file": "WxPureDominion.sgmodule",
+  "loon": "WxPureDominion.plugin",
   "name": "小程序净化合集",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -301,6 +331,7 @@
  },
  {
   "file": "xzimu-unlock.sgmodule",
+  "loon": "xzimu-unlock.plugin",
   "name": "X字幕 无限翻译次数",
   "category": "会员",
   "schedule": "会员解锁",
@@ -311,6 +342,7 @@
  },
  {
   "file": "gyrfalcon.sgmodule",
+  "loon": "gyrfalcon.plugin",
   "name": "GyrfalconVPN 解锁 VIP 节点",
   "category": "会员",
   "schedule": "会员解锁",
@@ -321,6 +353,7 @@
  },
  {
   "file": "TH.sgmodule",
+  "loon": "TH.plugin",
   "name": "途虎养车净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -331,6 +364,7 @@
  },
  {
   "file": "TB.sgmodule",
+  "loon": "TB.plugin",
   "name": "百度贴吧净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -341,6 +375,7 @@
  },
  {
   "file": "T3.sgmodule",
+  "loon": "T3.plugin",
   "name": "T3 出行净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -351,6 +386,7 @@
  },
  {
   "file": "Soul.sgmodule",
+  "loon": "Soul.plugin",
   "name": "Soul 净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -361,6 +397,7 @@
  },
  {
   "file": "Smzdm.sgmodule",
+  "loon": "Smzdm.plugin",
   "name": "什么值得买净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -371,6 +408,7 @@
  },
  {
   "file": "Keep.sgmodule",
+  "loon": "Keep.plugin",
   "name": "Keep 净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -381,6 +419,7 @@
  },
  {
   "file": "HP.sgmodule",
+  "loon": "HP.plugin",
   "name": "虎扑净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -391,6 +430,7 @@
  },
  {
   "file": "Cwkj.sgmodule",
+  "loon": "Cwkj.plugin",
   "name": "畅玩空间 会员解锁",
   "category": "会员",
   "schedule": "会员解锁",
@@ -401,6 +441,7 @@
  },
  {
   "file": "nodeseek.sgmodule",
+  "loon": "nodeseek.plugin",
   "name": "NS论坛 签到",
   "category": "签到",
   "schedule": "每天 00:01",
@@ -411,6 +452,7 @@
  },
  {
   "file": "WB.sgmodule",
+  "loon": "WB.plugin",
   "name": "微博净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -421,6 +463,7 @@
  },
  {
   "file": "KuAn.sgmodule",
+  "loon": "KuAn.plugin",
   "name": "酷安全面净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -431,6 +474,7 @@
  },
  {
   "file": "xTerm256.sgmodule",
+  "loon": "xTerm256.plugin",
   "name": "xTerm256 解锁会员",
   "category": "会员",
   "schedule": "会员解锁",
@@ -441,6 +485,7 @@
  },
  {
   "file": "mtb.sgmodule",
+  "loon": "mtb.plugin",
   "name": "磨题帮 解锁会员",
   "category": "会员",
   "schedule": "会员解锁",
@@ -451,6 +496,7 @@
  },
  {
   "file": "lbx.sgmodule",
+  "loon": "lbx.plugin",
   "name": "老百姓大药房 签到",
   "category": "签到",
   "schedule": "每天 00:01",
@@ -461,6 +507,7 @@
  },
  {
   "file": "suileyoo.sgmodule",
+  "loon": "suileyoo.plugin",
   "name": "随乐游 签到",
   "category": "签到",
   "schedule": "每天 00:01",
@@ -471,6 +518,7 @@
  },
  {
   "file": "bpzj.sgmodule",
+  "loon": "bpzj.plugin",
   "name": "表盘专辑 解锁会员",
   "category": "会员",
   "schedule": "会员解锁",
@@ -481,6 +529,7 @@
  },
  {
   "file": "midea.sgmodule",
+  "loon": "midea.plugin",
   "name": "美的服务签到",
   "category": "签到",
   "schedule": "每天 09:10",
@@ -491,6 +540,7 @@
  },
  {
   "file": "ymxk.sgmodule",
+  "loon": "ymxk.plugin",
   "name": "悦马星空签到",
   "category": "签到",
   "schedule": "每天 08:30",
@@ -501,6 +551,7 @@
  },
  {
   "file": "SF.sgmodule",
+  "loon": "SF.plugin",
   "name": "顺丰净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -511,6 +562,7 @@
  },
  {
   "file": "t3cx.sgmodule",
+  "loon": "t3cx.plugin",
   "name": "T3打车 签到与福气任务",
   "category": "签到",
   "schedule": "每天 09:18",
@@ -521,6 +573,7 @@
  },
  {
   "file": "cmcc-sign.sgmodule",
+  "loon": "cmcc-sign.plugin",
   "name": "中国移动签到",
   "category": "签到",
   "schedule": "每天 08:05",
