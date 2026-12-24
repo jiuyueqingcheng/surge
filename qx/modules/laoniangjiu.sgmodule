@@ -4,9 +4,9 @@
 #!category=签到
 
 [Script]
-laoniangjiu-1 = type=http-request,pattern=^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/.*,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/laoniangjiu.js,timeout=30
-laoniangjiu-cron-1 = type=cron,cronexp="10 0,2,4,6,8,10,12,14,16,18,20,22 * * *",script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/laoniangjiu.js,timeout=120,wake-system=1
-laoniangjiu-2 = type=http-response,pattern=^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/account-center\/oauth\/mini-app-login,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/laoniangjiu.js,timeout=30
+laoniangjiu-1 = type=http-request,pattern=^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/.*,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/laoniangjiu.js,timeout=30
+laoniangjiu-cron-1 = type=cron,cronexp="10 0,2,4,6,8,10,12,14,16,18,20,22 * * *",script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/laoniangjiu.js,timeout=120,wake-system=1
+laoniangjiu-2 = type=http-response,pattern=^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/account-center\/oauth\/mini-app-login,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/laoniangjiu.js,timeout=30
 
 [MITM]
 hostname = %APPEND% webapi.qmai.cn, qmwebapi.qmai.cn
