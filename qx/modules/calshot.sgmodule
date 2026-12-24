@@ -4,8 +4,8 @@
 #!category=签到
 
 [Script]
-calshot-1 = type=http-request,pattern=^https:\/\/calshotapi\.sdtsdt\.net\/api\/v1\/(check-ins\/statistics|co-builder\/profile),script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/CalShot.js,timeout=30
-calshot-cron-1 = type=cron,cronexp="1 8 * * *",script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/CalShot.js,timeout=120,wake-system=1
+calshot-1 = type=http-request,pattern=^https:\/\/calshotapi\.sdtsdt\.net\/api\/v1\/(check-ins\/statistics|co-builder\/profile),script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/CalShot.js,timeout=30
+calshot-cron-1 = type=cron,cronexp="1 8 * * *",script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/CalShot.js,timeout=120,wake-system=1
 
 [MITM]
 hostname = %APPEND% calshotapi.sdtsdt.net
