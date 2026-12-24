@@ -4,8 +4,8 @@
 #!tag = 签到
 
 [Script]
-http-request ^https?:\/\/app\.mixcapp\.com\/mixc\/gateway script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,requires-body=true,timeout=30,tag=mixc-1,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/mixc_signin.js
-cron "1 0 * * *" script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,timeout=120,tag=mixc-cron-1,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/mixc_signin.js
+http-request ^https?:\/\/app\.mixcapp\.com\/mixc\/gateway script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/mixc_signin.js,requires-body=true,timeout=30,tag=mixc-1
+cron "1 0 * * *" script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/mixc_signin.js,timeout=120,tag=mixc-cron-1
 
 [Mitm]
 hostname = app.mixcapp.com
