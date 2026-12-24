@@ -4,8 +4,8 @@
 #!tag = 签到
 
 [Script]
-http-request ^https:\/\/gateway\.(sccncdn\.com|starcharge\.com)\/apph5\/.* script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,timeout=30,tag=xxcd-1,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/XXCD.js
-cron "50 8 * * *" script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,timeout=120,tag=xxcd-cron-1,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/XXCD.js
+http-request ^https:\/\/gateway\.(sccncdn\.com|starcharge\.com)\/apph5\/.* script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/XXCD.js,timeout=30,tag=xxcd-1
+cron "50 8 * * *" script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/XXCD.js,timeout=120,tag=xxcd-cron-1
 
 [Mitm]
 hostname = gateway.starcharge.com, gateway.sccncdn.com
