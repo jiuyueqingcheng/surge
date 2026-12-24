@@ -4,14 +4,14 @@
 #!category=去广告
 
 [Script]
-txsports-ad-clean-1 = type=http-response,pattern=^https:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/txsports-ad-clean.js,timeout=30
-txsports-ad-clean-2 = type=http-response,pattern=^https:\/\/k\.ssp\.qq\.com\/getsdkconfig(?:\?.*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/txsports-ad-clean.js,timeout=30
-txsports-ad-clean-3 = type=http-response,pattern=^https:\/\/app\.sports\.qq\.com\/init\/config(?:\?.*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/txsports-ad-clean.js,timeout=30
-txsports-ad-clean-4 = type=http-response,pattern=^https:\/\/app\.sports\.qq\.com\/user\/homePageV2(?:\?.*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/txsports-ad-clean.js,timeout=30
-txsports-ad-clean-5 = type=http-response,pattern=^https:\/\/app\.sports\.qq\.com\/m\/match\/liveSum(?:\?.*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/txsports-ad-clean.js,timeout=30
-txsports-ad-clean-6 = type=http-response,pattern=^https:\/\/app\.sports\.qq\.com\/match\/multiUpdate(?:\?.*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/txsports-ad-clean.js,timeout=30
-txsports-ad-clean-7 = type=http-response,pattern=^https:\/\/app\.sports\.qq\.com\/feeds\/(?:home|list)(?:\?.*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/txsports-ad-clean.js,timeout=30
-txsports-ad-clean-8 = type=http-response,pattern=^https:\/\/sports\.ssp\.qq\.com\/app(?:\?.*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/txsports-ad-clean.js,timeout=30
+txsports-ad-clean-1 = type=http-response,pattern=^https:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$,requires-body=1,max-size=0,script-path=https://surge.168434.xyz/qx/js/txsports-ad-clean.js,timeout=30
+txsports-ad-clean-2 = type=http-response,pattern=^https:\/\/k\.ssp\.qq\.com\/getsdkconfig(?:\?.*)?$,requires-body=1,max-size=0,script-path=https://surge.168434.xyz/qx/js/txsports-ad-clean.js,timeout=30
+txsports-ad-clean-3 = type=http-response,pattern=^https:\/\/app\.sports\.qq\.com\/init\/config(?:\?.*)?$,requires-body=1,max-size=0,script-path=https://surge.168434.xyz/qx/js/txsports-ad-clean.js,timeout=30
+txsports-ad-clean-4 = type=http-response,pattern=^https:\/\/app\.sports\.qq\.com\/user\/homePageV2(?:\?.*)?$,requires-body=1,max-size=0,script-path=https://surge.168434.xyz/qx/js/txsports-ad-clean.js,timeout=30
+txsports-ad-clean-5 = type=http-response,pattern=^https:\/\/app\.sports\.qq\.com\/m\/match\/liveSum(?:\?.*)?$,requires-body=1,max-size=0,script-path=https://surge.168434.xyz/qx/js/txsports-ad-clean.js,timeout=30
+txsports-ad-clean-6 = type=http-response,pattern=^https:\/\/app\.sports\.qq\.com\/match\/multiUpdate(?:\?.*)?$,requires-body=1,max-size=0,script-path=https://surge.168434.xyz/qx/js/txsports-ad-clean.js,timeout=30
+txsports-ad-clean-7 = type=http-response,pattern=^https:\/\/app\.sports\.qq\.com\/feeds\/(?:home|list)(?:\?.*)?$,requires-body=1,max-size=0,script-path=https://surge.168434.xyz/qx/js/txsports-ad-clean.js,timeout=30
+txsports-ad-clean-8 = type=http-response,pattern=^https:\/\/sports\.ssp\.qq\.com\/app(?:\?.*)?$,requires-body=1,max-size=0,script-path=https://surge.168434.xyz/qx/js/txsports-ad-clean.js,timeout=30
 
 [MITM]
 hostname = %APPEND% config.ab.qq.com, k.ssp.qq.com, app.sports.qq.com, sports.ssp.qq.com
