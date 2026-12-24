@@ -1,0 +1,12 @@
+#!name = 芜优停车 签到与积分任务
+#!desc = 每日自动签到，完成积分任务。（由 QX 规则转换，原作者 ZenmoFeiShi）
+#!author = ZenmoFeiShi（Loon 转换）
+#!tag = 签到
+
+[Script]
+http-request ^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/ script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,timeout=30,tag=wytc-1,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wytc.js
+cron "5 9 * * *" script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,timeout=120,tag=wytc-cron-1,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wytc.js
+http-response ^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/.*(?:[Ll]ogin|thirdLogin).* script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,requires-body=true,timeout=30,tag=wytc-2,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wytc.js
+
+[Mitm]
+hostname = parking.whcsbc.com
