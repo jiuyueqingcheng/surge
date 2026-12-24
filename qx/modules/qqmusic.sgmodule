@@ -4,8 +4,8 @@
 #!category=签到
 
 [Script]
-qqmusic-1 = type=http-request,pattern=^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/qqmusic.js,timeout=30
-qqmusic-cron-1 = type=cron,cronexp="0,5,10,15,20,25,30,35,40,45,50,55 * * * *",script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/qqmusic.js,timeout=120,wake-system=1
+qqmusic-1 = type=http-request,pattern=^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$),requires-body=1,max-size=0,script-path=https://surge.168434.xyz/qx/js/qqmusic.js,timeout=30
+qqmusic-cron-1 = type=cron,cronexp="0,5,10,15,20,25,30,35,40,45,50,55 * * * *",script-path=https://surge.168434.xyz/qx/js/qqmusic.js,timeout=120,wake-system=1
 
 [MITM]
 hostname = %APPEND% u6.y.qq.com
