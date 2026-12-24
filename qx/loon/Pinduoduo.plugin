@@ -1,0 +1,32 @@
+#!name = 拼多多净化
+#!desc = 拼多多净化底栏与弹窗（适配 8.29.0）。（由 QX 规则转换，原作者 ZenmoFeiShi）
+#!author = ZenmoFeiShi（Loon 转换）
+#!tag = 去广告
+
+[Rule]
+DOMAIN,titan.pinduoduo.com,REJECT
+DOMAIN,titan-mt.pinduoduo.com,REJECT
+IP-CIDR,81.69.105.47/32,REJECT
+IP-CIDR,81.69.104.17/32,REJECT
+IP-CIDR,81.69.104.33/32,REJECT
+IP-CIDR,81.69.204.21/32,REJECT
+IP-CIDR,81.69.105.56/32,REJECT
+IP-CIDR,81.69.116.33/32,REJECT
+IP-CIDR,49.235.102.145/32,REJECT
+IP-CIDR,49.235.102.190/32,REJECT
+IP-CIDR,49.235.102.235/32,REJECT
+IP-CIDR,111.231.130.223/32,REJECT
+IP-CIDR,212.129.232.162/32,REJECT
+IP-CIDR,111.231.95.17/32,REJECT
+IP-CIDR,183.194.214.14/32,REJECT
+IP-CIDR,183.194.214.20/32,REJECT
+IP-CIDR,183.194.214.21/32,REJECT
+IP-CIDR,117.185.244.145/32,REJECT
+
+[Script]
+http-response ^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub(\/refresh)?\? script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,requires-body=true,timeout=30,tag=Pinduoduo-1,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Pinduoduo.js
+http-response ^https:\/\/api\.pinduoduo\.com\/api\/(aquarius|flow)\/hungary\/(window\/)?global\/ script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,requires-body=true,timeout=30,tag=Pinduoduo-2,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Pinduoduo.js
+http-response ^https:\/\/api\.pinduoduo\.com\/api\/growth\/nagato\/app\/index\/gather script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,requires-body=true,timeout=30,tag=Pinduoduo-3,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Pinduoduo.js
+
+[Mitm]
+hostname = api.pinduoduo.com
