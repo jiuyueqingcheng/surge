@@ -38,8 +38,8 @@
 ^https:\/\/web\.meituan\.com\/newUser\/returnMoney\/popWindow reject-dict
 
 [Script]
-http-response ^https:\/\/web\.meituan\.com\/api\/miniprogram\/tabbar\/all\/query script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/MeiTuanNoAd.js,requires-body=true,timeout=30,tag=WxPureDominion-29
-http-response ^https:\/\/web\.meituan\.com\/api\/miniprogram\/index\/aggregate script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/MeiTuanNoAd.js,requires-body=true,timeout=30,tag=WxPureDominion-30
+http-response ^https:\/\/web\.meituan\.com\/api\/miniprogram\/tabbar\/all\/query script-path=https://surge.168434.xyz/qx/js/MeiTuanNoAd.js,requires-body=true,timeout=30,tag=WxPureDominion-29
+http-response ^https:\/\/web\.meituan\.com\/api\/miniprogram\/index\/aggregate script-path=https://surge.168434.xyz/qx/js/MeiTuanNoAd.js,requires-body=true,timeout=30,tag=WxPureDominion-30
 
 [Mitm]
 hostname = energy.xiaojukeji.com, gw3.ykccn.com, wx.17u.cn, web.meituan.com, npay.meituan.com, mapi.dianping.com, a1d5b283e-wx621112590b635086.sh.wxgateway.com, apimobile.meituan.com
