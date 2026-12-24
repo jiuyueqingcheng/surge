@@ -1,0 +1,10 @@
+#!name = 表盘专辑 解锁会员
+#!desc = 表盘专辑解锁会员（打开重写进入软件恢复购买）。（由 QX 规则转换，原作者 ZenmoFeiShi）
+#!author = ZenmoFeiShi（Loon 转换）
+#!tag = 会员
+
+[Script]
+http-response ^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,requires-body=true,timeout=30,tag=bpzj-1,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/BPZJ.js
+
+[Mitm]
+hostname = buy.itunes.apple.com
