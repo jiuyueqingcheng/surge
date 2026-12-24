@@ -4,10 +4,10 @@
 #!category=会员
 
 [Script]
-xzimu-unlock-1 = type=http-response,pattern=^http:\/\/apps\.tltgame\.com\/api\/user\/updateStatus,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/xzimu-unlock.js,timeout=30
-xzimu-unlock-2 = type=http-request,pattern=^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/xzimu-unlock.js,timeout=30
-xzimu-unlock-3 = type=http-response,pattern=^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/xzimu-unlock.js,timeout=30
-xzimu-unlock-4 = type=http-request,pattern=^http:\/\/47\.251\.39\.178:18080\/task\/runSegment,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/xzimu-unlock.js,timeout=30
+xzimu-unlock-1 = type=http-response,pattern=^http:\/\/apps\.tltgame\.com\/api\/user\/updateStatus,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/xzimu-unlock.js,timeout=30
+xzimu-unlock-2 = type=http-request,pattern=^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/xzimu-unlock.js,timeout=30
+xzimu-unlock-3 = type=http-response,pattern=^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/xzimu-unlock.js,timeout=30
+xzimu-unlock-4 = type=http-request,pattern=^http:\/\/47\.251\.39\.178:18080\/task\/runSegment,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/xzimu-unlock.js,timeout=30
 
 [MITM]
 hostname = %APPEND% apps.tltgame.com, 47.251.39.178
