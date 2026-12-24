@@ -667,7 +667,7 @@ function render(){
   const list = DATA.filter(d=>(cat==="全部"||d.category===cat)&&(!kw||(d.name+d.desc+d.category).toLowerCase().includes(kw)));
   document.getElementById("empty").hidden = list.length>0;
   grid.innerHTML = list.map(d=>{
-    const url = platform==="loon" ? RAW_LOON + d.loon : RAW + d.file;
+    const url = platform==="surge" ? RAW + d.file : RAW_LOON + d.loon;
     const imp = platform==="loon" ? "loon://import?plugin=" + encodeURIComponent(url) : platform==="egern" ? "egern:/modules/new?name=" + encodeURIComponent(d.name) + "&url=" + encodeURIComponent(url) : "surge:///install-module?url=" + encodeURIComponent(url);
     return `<div class="card">
       <div class="name">${d.name}</div>
