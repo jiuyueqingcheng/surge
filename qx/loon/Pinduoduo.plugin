@@ -24,9 +24,9 @@ IP-CIDR,183.194.214.21/32,REJECT
 IP-CIDR,117.185.244.145/32,REJECT
 
 [Script]
-http-response ^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub(\/refresh)?\? script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,requires-body=true,timeout=30,tag=Pinduoduo-1,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Pinduoduo.js
-http-response ^https:\/\/api\.pinduoduo\.com\/api\/(aquarius|flow)\/hungary\/(window\/)?global\/ script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,requires-body=true,timeout=30,tag=Pinduoduo-2,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Pinduoduo.js
-http-response ^https:\/\/api\.pinduoduo\.com\/api\/growth\/nagato\/app\/index\/gather script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,requires-body=true,timeout=30,tag=Pinduoduo-3,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/Pinduoduo.js
+http-response ^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub(\/refresh)?\? script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/Pinduoduo.js,requires-body=true,timeout=30,tag=Pinduoduo-1
+http-response ^https:\/\/api\.pinduoduo\.com\/api\/(aquarius|flow)\/hungary\/(window\/)?global\/ script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/Pinduoduo.js,requires-body=true,timeout=30,tag=Pinduoduo-2
+http-response ^https:\/\/api\.pinduoduo\.com\/api\/growth\/nagato\/app\/index\/gather script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/Pinduoduo.js,requires-body=true,timeout=30,tag=Pinduoduo-3
 
 [Mitm]
 hostname = api.pinduoduo.com
