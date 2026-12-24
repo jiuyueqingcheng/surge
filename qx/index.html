@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>鲸屿 · Surge 规则库 · ZenmoFeiShi</title>
+<title>鲸屿 · Surge / Loon 规则库 · ZenmoFeiShi</title>
 <style>
   :root{--bg:#f4f6fb;--card:#fff;--text:#1a1d26;--muted:#7a8095;--accent:#3b6ef6;--border:#e6e9f2;--chip:#eef2fe}
   @media (prefers-color-scheme:dark){:root{--bg:#10121a;--card:#1a1d29;--text:#eceef6;--muted:#9aa1b8;--accent:#6b8fff;--border:#262b3d;--chip:#232a42}}
@@ -35,23 +35,27 @@
 </head>
 <body>
 <header>
-  <h1>Surge 规则库</h1>
+  <h1>Surge / Loon 规则库</h1>
   <div class="sub" id="count"></div>
-  <p class="note">由 <a href="https://zenmofeishi.github.io/Qx/" style="color:var(--accent);text-decoration:none">ZenmoFeiShi 的 QX 规则库</a> 转换而来，点击「导入」直接装进 Surge。脚本类规则经兼容加载器运行原作者脚本，原作者更新后自动跟随。需要开启 MITM 并信任证书。</p>
+  <p class="note">由 <a href="https://zenmofeishi.github.io/Qx/" style="color:var(--accent);text-decoration:none">ZenmoFeiShi 的 QX 规则库</a> 转换而来，选择 Surge 或 Loon 后点击「导入」直接安装。脚本类规则经兼容加载器运行原作者脚本，原作者更新后自动跟随。需要开启 MITM 并信任证书。</p>
 </header>
 <input class="search" id="q" type="search" placeholder="搜索应用、规则或功能">
+<div class="tabs" id="platform"></div>
 <div class="tabs" id="tabs"></div>
 <div class="grid" id="grid"></div>
 <div class="empty" id="empty" hidden>没有匹配的规则</div>
 <footer>
   原作者 ZenmoFeiShi · <a href="https://github.com/ZenmoFeiShi/Qx">QX 规则仓库</a><br>
-  Surge 转换版 · <a href="https://github.com/jiuyueqingcheng/surge/tree/main/qx">jiuyueqingcheng/surge</a>
+  Surge / Loon 转换版 · <a href="https://github.com/jiuyueqingcheng/surge/tree/main/qx">jiuyueqingcheng/surge</a>
 </footer>
 <script>
 const RAW = "https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/modules/";
+const RAW_LOON = "https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/loon/";
+let platform = localStorage.getItem("platform") || "surge";
 const DATA = [
  {
   "file": "qqmusic.sgmodule",
+  "loon": "qqmusic.plugin",
   "name": "QQ音乐 签到与金币领奖",
   "category": "签到",
   "schedule": "每 5 分钟",
@@ -62,6 +66,7 @@ const DATA = [
  },
  {
   "file": "pdd.sgmodule",
+  "loon": "pdd.plugin",
   "name": "拼多多打卡（自动获取 CK）",
   "category": "签到",
   "schedule": "每天 08:18",
@@ -72,6 +77,7 @@ const DATA = [
  },
  {
   "file": "chinaMobile.sgmodule",
+  "loon": "chinaMobile.plugin",
   "name": "中国移动 App 净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -82,6 +88,7 @@ const DATA = [
  },
  {
   "file": "XClean.sgmodule",
+  "loon": "XClean.plugin",
   "name": "XClean X 网页净化与自动翻译",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -92,6 +99,7 @@ const DATA = [
  },
  {
   "file": "wanxiaoneng.sgmodule",
+  "loon": "wanxiaoneng.plugin",
   "name": "皖小能/芜湖充换电 签到",
   "category": "签到",
   "schedule": "每天 08:35",
@@ -102,6 +110,7 @@ const DATA = [
  },
  {
   "file": "wytc.sgmodule",
+  "loon": "wytc.plugin",
   "name": "芜优停车 签到与积分任务",
   "category": "签到",
   "schedule": "每天 09:05",
@@ -112,6 +121,7 @@ const DATA = [
  },
  {
   "file": "wetalk.sgmodule",
+  "loon": "wetalk.plugin",
   "name": "WeTalk 签到与视频奖励",
   "category": "签到",
   "schedule": "每天 08:55",
@@ -122,6 +132,7 @@ const DATA = [
  },
  {
   "file": "pingme.sgmodule",
+  "loon": "pingme.plugin",
   "name": "PingMe 签到+视频奖励",
   "category": "签到",
   "schedule": "每天 08:25",
@@ -132,6 +143,7 @@ const DATA = [
  },
  {
   "file": "laoniangjiu.sgmodule",
+  "loon": "laoniangjiu.plugin",
   "name": "老娘舅中式快餐 签到与积分商城",
   "category": "签到",
   "schedule": "每 2 小时 10 分",
@@ -142,6 +154,7 @@ const DATA = [
  },
  {
   "file": "guoquan.sgmodule",
+  "loon": "guoquan.plugin",
   "name": "锅圈食汇 签到与积分任务",
   "category": "签到",
   "schedule": "每天 08:20",
@@ -152,6 +165,7 @@ const DATA = [
  },
  {
   "file": "Didichuxing.sgmodule",
+  "loon": "Didichuxing.plugin",
   "name": "滴滴出行净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -162,16 +176,18 @@ const DATA = [
  },
  {
   "file": "Youtube.sgmodule",
+  "loon": "Youtube.plugin",
   "name": "YouTube 自动增强",
   "category": "工具",
   "schedule": "视频与工具",
   "desc": "去广告、自动最高画质、Shorts 与首页推荐过滤、原生简体字幕与双通道翻译（百度优先 / GLM 后台补全）。",
-  "update": "2026-12-23",
+  "update": "2026-12-16",
   "rules": 13,
   "cron": 1
  },
  {
   "file": "xxcd.sgmodule",
+  "loon": "xxcd.plugin",
   "name": "星星充电 签到与任务",
   "category": "签到",
   "schedule": "每天 08:50",
@@ -182,6 +198,7 @@ const DATA = [
  },
  {
   "file": "laichong.sgmodule",
+  "loon": "laichong.plugin",
   "name": "莱充 签到与视频任务",
   "category": "签到",
   "schedule": "每天 08:45",
@@ -192,6 +209,7 @@ const DATA = [
  },
  {
   "file": "nio.sgmodule",
+  "loon": "nio.plugin",
   "name": "蔚来 签到与惊喜商城",
   "category": "签到",
   "schedule": "每天 08:40",
@@ -202,6 +220,7 @@ const DATA = [
  },
  {
   "file": "helloobike.sgmodule",
+  "loon": "helloobike.plugin",
   "name": "哈啰净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -212,6 +231,7 @@ const DATA = [
  },
  {
   "file": "Pinduoduo.sgmodule",
+  "loon": "Pinduoduo.plugin",
   "name": "拼多多净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -222,6 +242,7 @@ const DATA = [
  },
  {
   "file": "TxvideoAD.sgmodule",
+  "loon": "TxvideoAD.plugin",
   "name": "腾讯视频净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -232,6 +253,7 @@ const DATA = [
  },
  {
   "file": "txsports-ad-clean.sgmodule",
+  "loon": "txsports-ad-clean.plugin",
   "name": "腾讯体育净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -242,6 +264,7 @@ const DATA = [
  },
  {
   "file": "xhey-ad-clean.sgmodule",
+  "loon": "xhey-ad-clean.plugin",
   "name": "今日水印相机广告净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -252,6 +275,7 @@ const DATA = [
  },
  {
   "file": "MT.sgmodule",
+  "loon": "MT.plugin",
   "name": "美团 App 净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -262,6 +286,7 @@ const DATA = [
  },
  {
   "file": "hlwxx_remove_ads.sgmodule",
+  "loon": "hlwxx_remove_ads.plugin",
   "name": "黑料不打烊净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -272,6 +297,7 @@ const DATA = [
  },
  {
   "file": "TilingSales_ad_remove.sgmodule",
+  "loon": "TilingSales_ad_remove.plugin",
   "name": "瓜子影视净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -282,6 +308,7 @@ const DATA = [
  },
  {
   "file": "hongze.sgmodule",
+  "loon": "hongze.plugin",
   "name": "洪泽论坛 签到（多账号）",
   "category": "签到",
   "schedule": "每天 01:08",
@@ -292,6 +319,7 @@ const DATA = [
  },
  {
   "file": "calshot.sgmodule",
+  "loon": "calshot.plugin",
   "name": "CalShot 每日打卡",
   "category": "签到",
   "schedule": "每天 08:01",
@@ -302,6 +330,7 @@ const DATA = [
  },
  {
   "file": "mixc.sgmodule",
+  "loon": "mixc.plugin",
   "name": "一点万象 签到",
   "category": "签到",
   "schedule": "每天 00:01",
@@ -312,6 +341,7 @@ const DATA = [
  },
  {
   "file": "migu_vip_share.sgmodule",
+  "loon": "migu_vip_share.plugin",
   "name": "咪咕视频解锁会员",
   "category": "会员",
   "schedule": "会员解锁",
@@ -322,6 +352,7 @@ const DATA = [
  },
  {
   "file": "mgtv_vip.sgmodule",
+  "loon": "mgtv_vip.plugin",
   "name": "芒果 TV 解锁会员",
   "category": "会员",
   "schedule": "会员解锁",
@@ -332,6 +363,7 @@ const DATA = [
  },
  {
   "file": "bili_view_ad_rewrite.sgmodule",
+  "loon": "bili_view_ad_rewrite.plugin",
   "name": "B站 gRPC 数据包净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -342,6 +374,7 @@ const DATA = [
  },
  {
   "file": "WxPureDominion.sgmodule",
+  "loon": "WxPureDominion.plugin",
   "name": "小程序净化合集",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -352,6 +385,7 @@ const DATA = [
  },
  {
   "file": "xzimu-unlock.sgmodule",
+  "loon": "xzimu-unlock.plugin",
   "name": "X字幕 无限翻译次数",
   "category": "会员",
   "schedule": "会员解锁",
@@ -362,6 +396,7 @@ const DATA = [
  },
  {
   "file": "gyrfalcon.sgmodule",
+  "loon": "gyrfalcon.plugin",
   "name": "GyrfalconVPN 解锁 VIP 节点",
   "category": "会员",
   "schedule": "会员解锁",
@@ -372,6 +407,7 @@ const DATA = [
  },
  {
   "file": "TH.sgmodule",
+  "loon": "TH.plugin",
   "name": "途虎养车净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -382,6 +418,7 @@ const DATA = [
  },
  {
   "file": "TB.sgmodule",
+  "loon": "TB.plugin",
   "name": "百度贴吧净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -392,6 +429,7 @@ const DATA = [
  },
  {
   "file": "T3.sgmodule",
+  "loon": "T3.plugin",
   "name": "T3 出行净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -402,6 +440,7 @@ const DATA = [
  },
  {
   "file": "Soul.sgmodule",
+  "loon": "Soul.plugin",
   "name": "Soul 净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -412,6 +451,7 @@ const DATA = [
  },
  {
   "file": "Smzdm.sgmodule",
+  "loon": "Smzdm.plugin",
   "name": "什么值得买净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -422,6 +462,7 @@ const DATA = [
  },
  {
   "file": "Keep.sgmodule",
+  "loon": "Keep.plugin",
   "name": "Keep 净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -432,6 +473,7 @@ const DATA = [
  },
  {
   "file": "HP.sgmodule",
+  "loon": "HP.plugin",
   "name": "虎扑净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -442,6 +484,7 @@ const DATA = [
  },
  {
   "file": "Cwkj.sgmodule",
+  "loon": "Cwkj.plugin",
   "name": "畅玩空间 会员解锁",
   "category": "会员",
   "schedule": "会员解锁",
@@ -452,6 +495,7 @@ const DATA = [
  },
  {
   "file": "nodeseek.sgmodule",
+  "loon": "nodeseek.plugin",
   "name": "NS论坛 签到",
   "category": "签到",
   "schedule": "每天 00:01",
@@ -462,6 +506,7 @@ const DATA = [
  },
  {
   "file": "WB.sgmodule",
+  "loon": "WB.plugin",
   "name": "微博净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -472,6 +517,7 @@ const DATA = [
  },
  {
   "file": "KuAn.sgmodule",
+  "loon": "KuAn.plugin",
   "name": "酷安全面净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -482,6 +528,7 @@ const DATA = [
  },
  {
   "file": "xTerm256.sgmodule",
+  "loon": "xTerm256.plugin",
   "name": "xTerm256 解锁会员",
   "category": "会员",
   "schedule": "会员解锁",
@@ -492,6 +539,7 @@ const DATA = [
  },
  {
   "file": "mtb.sgmodule",
+  "loon": "mtb.plugin",
   "name": "磨题帮 解锁会员",
   "category": "会员",
   "schedule": "会员解锁",
@@ -502,6 +550,7 @@ const DATA = [
  },
  {
   "file": "lbx.sgmodule",
+  "loon": "lbx.plugin",
   "name": "老百姓大药房 签到",
   "category": "签到",
   "schedule": "每天 00:01",
@@ -512,6 +561,7 @@ const DATA = [
  },
  {
   "file": "suileyoo.sgmodule",
+  "loon": "suileyoo.plugin",
   "name": "随乐游 签到",
   "category": "签到",
   "schedule": "每天 00:01",
@@ -522,6 +572,7 @@ const DATA = [
  },
  {
   "file": "bpzj.sgmodule",
+  "loon": "bpzj.plugin",
   "name": "表盘专辑 解锁会员",
   "category": "会员",
   "schedule": "会员解锁",
@@ -532,6 +583,7 @@ const DATA = [
  },
  {
   "file": "midea.sgmodule",
+  "loon": "midea.plugin",
   "name": "美的服务签到",
   "category": "签到",
   "schedule": "每天 09:10",
@@ -542,6 +594,7 @@ const DATA = [
  },
  {
   "file": "ymxk.sgmodule",
+  "loon": "ymxk.plugin",
   "name": "悦马星空签到",
   "category": "签到",
   "schedule": "每天 08:30",
@@ -552,6 +605,7 @@ const DATA = [
  },
  {
   "file": "SF.sgmodule",
+  "loon": "SF.plugin",
   "name": "顺丰净化",
   "category": "去广告",
   "schedule": "去广告净化",
@@ -562,6 +616,7 @@ const DATA = [
  },
  {
   "file": "t3cx.sgmodule",
+  "loon": "t3cx.plugin",
   "name": "T3打车 签到与福气任务",
   "category": "签到",
   "schedule": "每天 09:18",
@@ -572,6 +627,7 @@ const DATA = [
  },
  {
   "file": "cmcc-sign.sgmodule",
+  "loon": "cmcc-sign.plugin",
   "name": "中国移动签到",
   "category": "签到",
   "schedule": "每天 08:05",
@@ -585,6 +641,11 @@ const cats = ["全部","去广告","会员","签到","工具"];
 let cat = "全部", kw = "";
 const tabsEl = document.getElementById("tabs"), grid = document.getElementById("grid");
 document.getElementById("count").textContent = DATA.length + " 条规则 · " + (cats.length-1) + " 个分类";
+["surge","loon"].forEach(pl=>{
+  const b=document.createElement("button"); b.className="tab"+(pl===platform?" on":""); b.textContent=pl==="surge"?"Surge":"Loon";
+  b.onclick=()=>{platform=pl;localStorage.setItem("platform",pl);document.querySelectorAll("#platform .tab").forEach(t=>t.classList.toggle("on",t.textContent.toLowerCase()===pl));render();};
+  document.getElementById("platform").appendChild(b);
+});
 cats.forEach(c=>{
   const b=document.createElement("button"); b.className="tab"+(c===cat?" on":""); b.textContent=c;
   b.onclick=()=>{cat=c;document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.textContent===c));render();};
@@ -595,13 +656,13 @@ function render(){
   const list = DATA.filter(d=>(cat==="全部"||d.category===cat)&&(!kw||(d.name+d.desc+d.category).toLowerCase().includes(kw)));
   document.getElementById("empty").hidden = list.length>0;
   grid.innerHTML = list.map(d=>{
-    const url = RAW + d.file;
-    const imp = "surge:///install-module?url=" + encodeURIComponent(url);
+    const url = platform==="loon" ? RAW_LOON + d.loon : RAW + d.file;
+    const imp = platform==="loon" ? "loon://import?plugin=" + encodeURIComponent(url) : "surge:///install-module?url=" + encodeURIComponent(url);
     return `<div class="card">
       <div class="name">${d.name}</div>
       <div class="meta"><span class="chip">${d.schedule}</span>${d.update?`<span class="chip gray">${d.update} 更新</span>`:""}<span class="chip gray">${d.category}</span></div>
       <div class="desc">${d.desc}</div>
-      <div class="actions"><a class="import" href="${imp}">导入 Surge</a><button class="copy" data-url="${url}">复制链接</button></div>
+      <div class="actions"><a class="import" href="${imp}">导入 ${platform==="loon"?"Loon":"Surge"}</a><button class="copy" data-url="${url}">复制链接</button></div>
     </div>`;
   }).join("");
   grid.querySelectorAll(".copy").forEach(b=>b.onclick=async()=>{
