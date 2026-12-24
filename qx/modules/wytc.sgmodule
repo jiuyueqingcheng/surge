@@ -4,9 +4,9 @@
 #!category=签到
 
 [Script]
-wytc-1 = type=http-request,pattern=^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/wytc.js,timeout=30
-wytc-cron-1 = type=cron,cronexp="5 9 * * *",script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/wytc.js,timeout=120,wake-system=1
-wytc-2 = type=http-response,pattern=^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/.*(?:[Ll]ogin|thirdLogin).*,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/wytc.js,timeout=30
+wytc-1 = type=http-request,pattern=^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/,script-path=https://surge.168434.xyz/qx/js/wytc.js,timeout=30
+wytc-cron-1 = type=cron,cronexp="5 9 * * *",script-path=https://surge.168434.xyz/qx/js/wytc.js,timeout=120,wake-system=1
+wytc-2 = type=http-response,pattern=^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/.*(?:[Ll]ogin|thirdLogin).*,requires-body=1,max-size=0,script-path=https://surge.168434.xyz/qx/js/wytc.js,timeout=30
 
 [MITM]
 hostname = %APPEND% parking.whcsbc.com
