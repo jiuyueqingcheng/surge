@@ -4,9 +4,9 @@
 #!tag = 签到
 
 [Script]
-http-request ^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/ script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,timeout=30,tag=wytc-1,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wytc.js
-cron "5 9 * * *" script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,timeout=120,tag=wytc-cron-1,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wytc.js
-http-response ^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/.*(?:[Ll]ogin|thirdLogin).* script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,requires-body=true,timeout=30,tag=wytc-2,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/wytc.js
+http-request ^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/ script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/wytc.js,timeout=30,tag=wytc-1
+cron "5 9 * * *" script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/wytc.js,timeout=120,tag=wytc-cron-1
+http-response ^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/.*(?:[Ll]ogin|thirdLogin).* script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/wytc.js,requires-body=true,timeout=30,tag=wytc-2
 
 [Mitm]
 hostname = parking.whcsbc.com
