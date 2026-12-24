@@ -1,0 +1,10 @@
+#!name = GyrfalconVPN 解锁 VIP 节点
+#!desc = 解锁全部 VIP 节点。（由 QX 规则转换，原作者 ZenmoFeiShi）
+#!author = ZenmoFeiShi（Loon 转换）
+#!tag = 会员
+
+[Script]
+http-response ^https://www\.hillnohouse\.com/freev/free_city script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,requires-body=true,timeout=30,tag=gyrfalcon-1,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/gyrfalcon_unlock.js
+
+[Mitm]
+hostname = www.hillnohouse.com
