@@ -4,8 +4,8 @@
 #!category=签到
 
 [Script]
-hongze-1 = type=http-request,pattern=^https:\/\/app\.hongze\.net\/mag\/user\/v1\/User\/getUserInfo,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/hongze.js,timeout=30
-hongze-cron-1 = type=cron,cronexp="8 1 * * *",script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/hongze.js,timeout=120,wake-system=1
+hongze-1 = type=http-request,pattern=^https:\/\/app\.hongze\.net\/mag\/user\/v1\/User\/getUserInfo,script-path=https://surge.168434.xyz/qx/js/hongze.js,timeout=30
+hongze-cron-1 = type=cron,cronexp="8 1 * * *",script-path=https://surge.168434.xyz/qx/js/hongze.js,timeout=120,wake-system=1
 
 [MITM]
 hostname = %APPEND% app.hongze.net
