@@ -4,9 +4,9 @@
 #!category=去广告
 
 [Script]
-hlwxx_remove_ads-2 = type=http-response,pattern=^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?:api\/ssp\/config|html\/pgx-feed\.json|html\/popup-feed\.json|index\/popup_gate)(?:\?.*)?$,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/hlwxx_remove_ads.js,timeout=30
-hlwxx_remove_ads-4 = type=http-response,pattern=^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/|uploads\/|html\/pgx-feed|html\/popup-feed),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/hlwxx_remove_ads.js,timeout=30
-hlwxx_remove_ads-6 = type=http-response,pattern=^https?:\/\/(?:www\.)?97baoliao\.com\/(?!usr\/|storage\/|api\/|favicon\.ico),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/hlwxx_remove_ads.js,timeout=30
+hlwxx_remove_ads-2 = type=http-response,pattern=^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?:api\/ssp\/config|html\/pgx-feed\.json|html\/popup-feed\.json|index\/popup_gate)(?:\?.*)?$,requires-body=1,max-size=0,script-path=https://surge.168434.xyz/qx/js/hlwxx_remove_ads.js,timeout=30
+hlwxx_remove_ads-4 = type=http-response,pattern=^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/|uploads\/|html\/pgx-feed|html\/popup-feed),requires-body=1,max-size=0,script-path=https://surge.168434.xyz/qx/js/hlwxx_remove_ads.js,timeout=30
+hlwxx_remove_ads-6 = type=http-response,pattern=^https?:\/\/(?:www\.)?97baoliao\.com\/(?!usr\/|storage\/|api\/|favicon\.ico),requires-body=1,max-size=0,script-path=https://surge.168434.xyz/qx/js/hlwxx_remove_ads.js,timeout=30
 hlwxx_remove_ads-7 = type=http-request,pattern=^https?:\/\/(?:www\.)?97baoliao\.com\/storage\/static\/popup-feed\.json(?:\?.*)?$,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject-dict,timeout=10
 hlwxx_remove_ads-8 = type=http-request,pattern=^https?:\/\/(?:www\.)?97baoliao\.com\/usr\/plugins\/AiSuite\/assets\/js\/adfloat\.js(?:\?.*)?$,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
 hlwxx_remove_ads-9 = type=http-request,pattern=^https?:\/\/(?:www\.)?97baoliao\.com\/usr\/themes\/Mirages\/js\/7\.10\.0\/bottom_ad_poll\.js(?:\?.*)?$,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-reject.js,argument=reject,timeout=10
