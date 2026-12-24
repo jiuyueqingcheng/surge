@@ -4,7 +4,7 @@
 #!tag = 会员
 
 [Script]
-http-response ^https://www\.hillnohouse\.com/freev/free_city script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,requires-body=true,timeout=30,tag=gyrfalcon-1,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/gyrfalcon_unlock.js
+http-response ^https://www\.hillnohouse\.com/freev/free_city script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/gyrfalcon_unlock.js,requires-body=true,timeout=30,tag=gyrfalcon-1
 
 [Mitm]
 hostname = www.hillnohouse.com
