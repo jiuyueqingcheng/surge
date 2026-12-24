@@ -4,11 +4,11 @@
 #!category=签到
 
 [Script]
-ymxk-1 = type=http-request,pattern=^https:\/\/appapi\.changan-mazda\.com\.cn\/,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/ymxk.js,timeout=30
-ymxk-cron-1 = type=cron,cronexp="30 8 * * *",script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/ymxk.js,timeout=120,wake-system=1
-ymxk-2 = type=http-response,pattern=^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/mobile\/mobileLogin(?:V2)?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/ymxk.js,timeout=30
-ymxk-3 = type=http-response,pattern=^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/current\/user,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/ymxk.js,timeout=30
-ymxk-4 = type=http-response,pattern=^https:\/\/appapi\.changan-mazda\.com\.cn\/api-user\/user\/usernameForWxV2,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/ymxk.js,timeout=30
+ymxk-1 = type=http-request,pattern=^https:\/\/appapi\.changan-mazda\.com\.cn\/,script-path=https://surge.168434.xyz/qx/js/ymxk.js,timeout=30
+ymxk-cron-1 = type=cron,cronexp="30 8 * * *",script-path=https://surge.168434.xyz/qx/js/ymxk.js,timeout=120,wake-system=1
+ymxk-2 = type=http-response,pattern=^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/mobile\/mobileLogin(?:V2)?,requires-body=1,max-size=0,script-path=https://surge.168434.xyz/qx/js/ymxk.js,timeout=30
+ymxk-3 = type=http-response,pattern=^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/current\/user,requires-body=1,max-size=0,script-path=https://surge.168434.xyz/qx/js/ymxk.js,timeout=30
+ymxk-4 = type=http-response,pattern=^https:\/\/appapi\.changan-mazda\.com\.cn\/api-user\/user\/usernameForWxV2,requires-body=1,max-size=0,script-path=https://surge.168434.xyz/qx/js/ymxk.js,timeout=30
 
 [MITM]
 hostname = %APPEND% appapi.changan-mazda.com.cn
