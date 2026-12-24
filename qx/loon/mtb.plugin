@@ -4,7 +4,7 @@
 #!tag = 会员
 
 [Script]
-http-response ^https:\/\/motibang\.com:8001\/api\/1\/user\/info script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,requires-body=true,timeout=30,tag=mtb-1,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MTB.js
+http-response ^https:\/\/motibang\.com:8001\/api\/1\/user\/info script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,requires-body=true,timeout=30,tag=mtb-1,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/MTB.js
 
 [Mitm]
 hostname = motibang.com
