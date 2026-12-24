@@ -4,9 +4,9 @@
 #!tag = 签到
 
 [Script]
-http-request ^https:\/\/gateway-front-external\.nio\.com\/moat\/2001244\/n\/c\/csd-config\/config script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,timeout=30,tag=nio-1,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/NIO.js
-cron "40 8 * * *" script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,timeout=120,tag=nio-cron-1,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/NIO.js
-http-request ^https:\/\/app\.nio\.com\/n\/c\/award\/v2\/checkin script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,timeout=30,tag=nio-2,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/NIO.js
+http-request ^https:\/\/gateway-front-external\.nio\.com\/moat\/2001244\/n\/c\/csd-config\/config script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/NIO.js,timeout=30,tag=nio-1
+cron "40 8 * * *" script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/NIO.js,timeout=120,tag=nio-cron-1
+http-request ^https:\/\/app\.nio\.com\/n\/c\/award\/v2\/checkin script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/NIO.js,timeout=30,tag=nio-2
 
 [Mitm]
 hostname = app.nio.com, gateway-front-external.nio.com
