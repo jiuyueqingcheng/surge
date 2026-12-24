@@ -7,8 +7,8 @@
 capture = switch,true,tag=Cookie获取
 
 [Script]
-http-request ^https?:\/\/app\.mixcapp\.com\/mixc\/gateway script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/mixc_signin.js,requires-body=true,timeout=30,tag=mixc-1
-cron "1 0 * * *" script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/mixc_signin.js,timeout=120,tag=mixc-cron-1
+http-request ^https?:\/\/app\.mixcapp\.com\/mixc\/gateway script-path=https://surge.168434.xyz/qx/js/mixc_signin.js,requires-body=true,timeout=30,tag=mixc-1
+cron "1 0 * * *" script-path=https://surge.168434.xyz/qx/js/mixc_signin.js,timeout=120,tag=mixc-cron-1
 
 [Mitm]
 hostname = app.mixcapp.com
