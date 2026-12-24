@@ -3,6 +3,9 @@
 #!author = ZenmoFeiShi（Loon 转换）
 #!tag = 签到
 
+[Argument]
+capture = switch,true,tag=Cookie获取
+
 [Script]
 http-request ^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/.* script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/laoniangjiu.js,timeout=30,tag=laoniangjiu-1
 cron "10 0,2,4,6,8,10,12,14,16,18,20,22 * * *" script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/laoniangjiu.js,timeout=120,tag=laoniangjiu-cron-1
