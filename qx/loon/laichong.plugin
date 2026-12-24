@@ -1,0 +1,11 @@
+#!name = 莱充 签到与视频任务
+#!desc = 小程序自动签到 + 视频与分享任务（进入莱充小程序自动保存凭证）。（由 QX 规则转换，原作者 ZenmoFeiShi）
+#!author = ZenmoFeiShi（Loon 转换）
+#!tag = 签到
+
+[Script]
+http-request ^https:\/\/saas\.laichon\.com\/api\/app\/.* script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,timeout=30,tag=laichong-1,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/LaiChong.js
+cron "45 8 * * *" script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,timeout=120,tag=laichong-cron-1,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/LaiChong.js
+
+[Mitm]
+hostname = saas.laichon.com
