@@ -572,6 +572,17 @@
   "cron": 1
  },
  {
+  "file": "teld.sgmodule",
+  "loon": "teld.plugin",
+  "name": "特来电签到",
+  "category": "签到",
+  "schedule": "每天 08:25",
+  "desc": "特来电小程序每日签到，自动获取并刷新登录态（先在小程序「我的 → 签到」选奖品开始打卡，再进签到页一次捕获凭证）。",
+  "update": "2026-12-24",
+  "rules": 1,
+  "cron": 1
+ },
+ {
   "file": "cmcc-sign.sgmodule",
   "loon": "cmcc-sign.plugin",
   "name": "中国移动签到",
