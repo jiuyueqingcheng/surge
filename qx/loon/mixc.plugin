@@ -1,0 +1,11 @@
+#!name = 一点万象 签到
+#!desc = 一点万象 App 自动化签到。（由 QX 规则转换，原作者 ZenmoFeiShi）
+#!author = ZenmoFeiShi（Loon 转换）
+#!tag = 签到
+
+[Script]
+http-request ^https?:\/\/app\.mixcapp\.com\/mixc\/gateway script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,requires-body=true,timeout=30,tag=mixc-1,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/mixc_signin.js
+cron "1 0 * * *" script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,timeout=120,tag=mixc-cron-1,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/mixc_signin.js
+
+[Mitm]
+hostname = app.mixcapp.com
