@@ -1,0 +1,12 @@
+#!name = 老娘舅中式快餐 签到与积分商城
+#!desc = 小程序每日自动签到 + 积分商城查询，自动获取 CK。（由 QX 规则转换，原作者 ZenmoFeiShi）
+#!author = ZenmoFeiShi（Loon 转换）
+#!tag = 签到
+
+[Script]
+http-request ^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/.* script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,timeout=30,tag=laoniangjiu-1,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/laoniangjiu.js
+cron "10 0,2,4,6,8,10,12,14,16,18,20,22 * * *" script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,timeout=120,tag=laoniangjiu-cron-1,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/laoniangjiu.js
+http-response ^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/account-center\/oauth\/mini-app-login script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,requires-body=true,timeout=30,tag=laoniangjiu-2,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/laoniangjiu.js
+
+[Mitm]
+hostname = webapi.qmai.cn, qmwebapi.qmai.cn
