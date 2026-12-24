@@ -23,12 +23,12 @@
 ^https?:\/\/[\w.-]+\/App\/Resource\/CommentAd\/show reject-dict
 
 [Script]
-http-response ^https?:\/\/[\w.-]+\/App\/Resource\/Config\/getNav script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,requires-body=true,timeout=30,tag=TilingSales_ad_remove-18,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/TilingSales_getNav.js
-http-response ^https?:\/\/[\w.-]+\/App\/Ad\/barsPlayAdInfo script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,requires-body=true,timeout=30,tag=TilingSales_ad_remove-19,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/TilingSales_getNav.js
-http-response ^https?:\/\/[\w.-]+\/App\/Ad\/playAdInfo script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,requires-body=true,timeout=30,tag=TilingSales_ad_remove-20,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/TilingSales_getNav.js
-http-response ^https?:\/\/[\w.-]+\/App\/IndexPlay\/vodAdvertisement script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,requires-body=true,timeout=30,tag=TilingSales_ad_remove-21,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/TilingSales_getNav.js
-http-response ^https?:\/\/[\w.-]+\/App\/Resource\/Vod\/showOne script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,requires-body=true,timeout=30,tag=TilingSales_ad_remove-22,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/TilingSales_getNav.js
-http-response ^https?:\/\/[\w.-]+\/App\/Resource\/Vod\/vurlDetail script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,requires-body=true,timeout=30,tag=TilingSales_ad_remove-23,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/TilingSales_getNav.js
+http-response ^https?:\/\/[\w.-]+\/App\/Resource\/Config\/getNav script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/TilingSales_getNav.js,requires-body=true,timeout=30,tag=TilingSales_ad_remove-18
+http-response ^https?:\/\/[\w.-]+\/App\/Ad\/barsPlayAdInfo script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/TilingSales_getNav.js,requires-body=true,timeout=30,tag=TilingSales_ad_remove-19
+http-response ^https?:\/\/[\w.-]+\/App\/Ad\/playAdInfo script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/TilingSales_getNav.js,requires-body=true,timeout=30,tag=TilingSales_ad_remove-20
+http-response ^https?:\/\/[\w.-]+\/App\/IndexPlay\/vodAdvertisement script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/TilingSales_getNav.js,requires-body=true,timeout=30,tag=TilingSales_ad_remove-21
+http-response ^https?:\/\/[\w.-]+\/App\/Resource\/Vod\/showOne script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/TilingSales_getNav.js,requires-body=true,timeout=30,tag=TilingSales_ad_remove-22
+http-response ^https?:\/\/[\w.-]+\/App\/Resource\/Vod\/vurlDetail script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/TilingSales_getNav.js,requires-body=true,timeout=30,tag=TilingSales_ad_remove-23
 
 [Mitm]
 hostname = api.mxtxqe.com, api.sef5w7.com, sdapi.u4gdp3.com, sdapi.4zu76s.com, sdapi.re3k7n.com, api.xqe4cxu.com, api.syq8gvw.com, api.zjypp7x.com, apinew.n3yje.icu, apinew.8hpt2duq.com, apinew.fzmfbdmg.com, api.7gmsut2m.com, api.gq89em.com
