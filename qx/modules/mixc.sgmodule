@@ -4,8 +4,8 @@
 #!category=签到
 
 [Script]
-mixc-1 = type=http-request,pattern=^https?:\/\/app\.mixcapp\.com\/mixc\/gateway,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/mixc_signin.js,timeout=30
-mixc-cron-1 = type=cron,cronexp="1 0 * * *",script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/mixc_signin.js,timeout=120,wake-system=1
+mixc-1 = type=http-request,pattern=^https?:\/\/app\.mixcapp\.com\/mixc\/gateway,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/mixc_signin.js,timeout=30
+mixc-cron-1 = type=cron,cronexp="1 0 * * *",script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/qx-loader.js?v=2,argument=https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/mixc_signin.js,timeout=120,wake-system=1
 
 [MITM]
 hostname = %APPEND% app.mixcapp.com
