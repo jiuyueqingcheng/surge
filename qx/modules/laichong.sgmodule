@@ -4,8 +4,8 @@
 #!category=签到
 
 [Script]
-laichong-1 = type=http-request,pattern=^https:\/\/saas\.laichon\.com\/api\/app\/.*,script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/LaiChong.js,timeout=30
-laichong-cron-1 = type=cron,cronexp="45 8 * * *",script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/LaiChong.js,timeout=120,wake-system=1
+laichong-1 = type=http-request,pattern=^https:\/\/saas\.laichon\.com\/api\/app\/.*,script-path=https://surge.168434.xyz/qx/js/LaiChong.js,timeout=30
+laichong-cron-1 = type=cron,cronexp="45 8 * * *",script-path=https://surge.168434.xyz/qx/js/LaiChong.js,timeout=120,wake-system=1
 
 [MITM]
 hostname = %APPEND% saas.laichon.com
