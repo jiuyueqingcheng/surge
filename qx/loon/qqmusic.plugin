@@ -7,8 +7,8 @@
 capture = switch,true,tag=Cookie获取
 
 [Script]
-http-request ^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$) script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/qqmusic.js,requires-body=true,timeout=30,tag=qqmusic-1
-cron "0,5,10,15,20,25,30,35,40,45,50,55 * * * *" script-path=https://raw.githubusercontent.com/jiuyueqingcheng/surge/main/qx/js/qqmusic.js,timeout=120,tag=qqmusic-cron-1
+http-request ^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$) script-path=https://surge.168434.xyz/qx/js/qqmusic.js,requires-body=true,timeout=30,tag=qqmusic-1
+cron "0,5,10,15,20,25,30,35,40,45,50,55 * * * *" script-path=https://surge.168434.xyz/qx/js/qqmusic.js,timeout=120,tag=qqmusic-cron-1
 
 [Mitm]
 hostname = u6.y.qq.com
