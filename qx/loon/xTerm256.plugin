@@ -1,0 +1,10 @@
+#!name = xTerm256 解锁会员
+#!desc = xTerm256 调试解锁会员（打开重写进入软件恢复购买）。（由 QX 规则转换，原作者 ZenmoFeiShi）
+#!author = ZenmoFeiShi（Loon 转换）
+#!tag = 会员
+
+[Rewrite]
+^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt response-body-json-jq '.receipt.in_app[].expires_date_ms = "4092599349000" | .latest_receipt_info[].expires_date_ms = "4092599349000" | .pending_renewal_info[].auto_renew_status = "1"'
+
+[Mitm]
+hostname = buy.itunes.apple.com
