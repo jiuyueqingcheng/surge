@@ -77,9 +77,10 @@
   }
   var requestObj = (typeof $request !== "undefined") ? $request : undefined;
 
-  var urls = [scriptURL];
+  var urls = [];
   var m = /^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/(?:refs\/heads\/)?([^/]+)\/(.+)$/.exec(scriptURL.split("?")[0]);
   if (m) urls.push("https://cdn.jsdelivr.net/gh/" + m[1] + "/" + m[2] + "@" + m[3] + "/" + m[4]);
+  urls.push(scriptURL);
   function fetchScript(i) {
     if (i >= urls.length) { qxDone({}); return; }
     $httpClient.get({ url: urls[i], timeout: 15 }, function (error, response, data) {
