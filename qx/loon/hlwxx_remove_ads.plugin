@@ -1,10 +1,10 @@
 #!name = 黑料不打烊净化
-#!desc = 网页净化：SSP 广告层、信息流与详情页广告、悬浮轮播、底部与首页弹窗、添加到主屏幕横幅、播放器前后贴与暂停广告。（由 QX 规则转换，原作者 ZenmoFeiShi）
+#!desc = 网页净化：SSP/PGX 广告、底部与首页弹窗、双旦右下角悬浮与弹窗、添加到主屏幕横幅、播放器前后贴与暂停广告、底部 FAQ 与官方入口文案、文章页官网入口推荐块。（由 QX 规则转换，原作者 ZenmoFeiShi）
 #!author = ZenmoFeiShi（Loon 转换）
 #!tag = 去广告
 
 [Rewrite]
-^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?:api\/ssp\/config|html\/pgx-feed\.json|html\/popup-feed\.json|index\/popup_gate)(?:\?.*)?$ request-header (\r\n)Accept-Encoding:.+(\r\n) request-header $1Accept-Encoding: identity$2
+^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?:api\/ssp\/config|api\/shuangdan\/config|html\/pgx-feed\.json|html\/popup-feed\.json|index\/popup_gate)(?:\?.*)?$ request-header (\r\n)Accept-Encoding:.+(\r\n) request-header $1Accept-Encoding: identity$2
 ^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/|uploads\/|html\/pgx-feed|html\/popup-feed) request-header (\r\n)Accept-Encoding:.+(\r\n) request-header $1Accept-Encoding: identity$2
 ^https?:\/\/(?:www\.)?97baoliao\.com\/(?!usr\/|storage\/|api\/|favicon\.ico) request-header (\r\n)Accept-Encoding:.+(\r\n) request-header $1Accept-Encoding: identity$2
 ^https?:\/\/(?:www\.)?97baoliao\.com\/storage\/static\/popup-feed\.json(?:\?.*)?$ reject-dict
@@ -22,7 +22,7 @@
 ^https?:\/\/(?:www\.)?google-analytics\.com\/ reject
 
 [Script]
-http-response ^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?:api\/ssp\/config|html\/pgx-feed\.json|html\/popup-feed\.json|index\/popup_gate)(?:\?.*)?$ script-path=https://surge.168434.xyz/qx/js/hlwxx_remove_ads.js,requires-body=true,timeout=30,tag=hlwxx_remove_ads-2
+http-response ^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?:api\/ssp\/config|api\/shuangdan\/config|html\/pgx-feed\.json|html\/popup-feed\.json|index\/popup_gate)(?:\?.*)?$ script-path=https://surge.168434.xyz/qx/js/hlwxx_remove_ads.js,requires-body=true,timeout=30,tag=hlwxx_remove_ads-2
 http-response ^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/|uploads\/|html\/pgx-feed|html\/popup-feed) script-path=https://surge.168434.xyz/qx/js/hlwxx_remove_ads.js,requires-body=true,timeout=30,tag=hlwxx_remove_ads-4
 http-response ^https?:\/\/(?:www\.)?97baoliao\.com\/(?!usr\/|storage\/|api\/|favicon\.ico) script-path=https://surge.168434.xyz/qx/js/hlwxx_remove_ads.js,requires-body=true,timeout=30,tag=hlwxx_remove_ads-6
 
