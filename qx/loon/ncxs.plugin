@@ -1,0 +1,15 @@
+#!name = 奶茶先生签到
+#!desc = 奶茶先生小程序每日签到，累计天数奖励自动发放并核对下一档进度，自动获取与刷新 CK（打开小程序一次即可获取）。（由 QX 规则转换，原作者 ZenmoFeiShi）
+#!author = ZenmoFeiShi（Loon 转换）
+#!tag = 签到
+
+[Argument]
+capture = switch,true,tag=Cookie获取
+
+[Script]
+http-request ^https?:\/\/(?:pos|rms)\.meituan\.com\/(?:api\/v1\/crm\/|api\/v1\/rmsmina\/|diancan\/api\/) script-path=https://surge.168434.xyz/qx/js/ncxs.js,timeout=30,tag=ncxs-1
+cron "35 7 * * *" script-path=https://surge.168434.xyz/qx/js/ncxs.js,timeout=120,tag=ncxs-cron-1
+http-response ^https?:\/\/pos\.meituan\.com\/api\/v1\/adapters\/crm\/member\/(?:login|register) script-path=https://surge.168434.xyz/qx/js/ncxs.js,requires-body=true,timeout=30,tag=ncxs-2
+
+[Mitm]
+hostname = pos.meituan.com, rms.meituan.com
