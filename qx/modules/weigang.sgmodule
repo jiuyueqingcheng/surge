@@ -1,0 +1,13 @@
+#!name=卫岗牛奶签到
+#!desc=卫岗牛奶小程序每日签到，核对连签天数与累计档位奖励发放，login_ticket 自动滚动续期，按店铺隔离凭证（打开小程序一次即可获取）。（由 QX 规则转换，原作者 ZenmoFeiShi）
+#!author=ZenmoFeiShi（Surge 转换）
+#!category=签到
+
+[Script]
+weigang-1 = type=http-request,pattern=^https:\/\/uic\.youzan\.com\/passport\/,script-path=https://surge.168434.xyz/qx/js/weigang.js,timeout=30
+weigang-cron-1 = type=cron,cronexp="12 8 * * *",script-path=https://surge.168434.xyz/qx/js/weigang.js,timeout=120,wake-system=1
+weigang-2 = type=http-response,pattern=^https:\/\/uic\.youzan\.com\/passport\/general\/auth\.json,requires-body=1,max-size=0,script-path=https://surge.168434.xyz/qx/js/weigang.js,timeout=30
+weigang-3 = type=http-request,pattern=^https:\/\/h5\.youzan\.com\/,script-path=https://surge.168434.xyz/qx/js/weigang.js,timeout=30
+
+[MITM]
+hostname = %APPEND% uic.youzan.com, h5.youzan.com
