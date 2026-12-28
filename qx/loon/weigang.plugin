@@ -10,7 +10,7 @@ capture = switch,true,tag=Cookie获取
 http-request ^https:\/\/uic\.youzan\.com\/passport\/ script-path=https://surge.168434.xyz/qx/js/weigang.js,timeout=30,tag=weigang-1
 cron "12 8 * * *" script-path=https://surge.168434.xyz/qx/js/weigang.js,timeout=120,tag=weigang-cron-1
 http-response ^https:\/\/uic\.youzan\.com\/passport\/general\/auth\.json script-path=https://surge.168434.xyz/qx/js/weigang.js,requires-body=true,timeout=30,tag=weigang-2
-http-request ^https:\/\/h5\.youzan\.com\/ script-path=https://surge.168434.xyz/qx/js/weigang.js,timeout=30,tag=weigang-3
+http-request ^https:\/\/h5\.youzan\.com\/.*[?&](?:(?:kdt_id|kdtId)=93047526|(?:app_id|appId)=wx4aecbcde2d174feb)(?:&|$) script-path=https://surge.168434.xyz/qx/js/weigang.js,timeout=30,tag=weigang-3
 
 [Mitm]
 hostname = uic.youzan.com, h5.youzan.com
