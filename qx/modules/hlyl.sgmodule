@@ -1,0 +1,12 @@
+#!name=活力伊利签到
+#!desc=微信「伊利之家」小程序每日自动签到，复查今日记录，显示日签与连签奖励、本月签到天数、积分和成长值，自动获取登录态（首次使用或登录失效时打开小程序进入首页一次即可更新）。（由 QX 规则转换，原作者 ZenmoFeiShi）
+#!author=ZenmoFeiShi（Surge 转换）
+#!category=签到
+
+[Script]
+hlyl-1 = type=http-request,pattern=^https?:\/\/msmarket\.msx\.digitalyili\.com\/gateway\/api\/.*,script-path=https://surge.168434.xyz/qx/js/hlyl.js,timeout=30
+hlyl-cron-1 = type=cron,cronexp="23 8 * * *",script-path=https://surge.168434.xyz/qx/js/hlyl.js,timeout=120,wake-system=1
+hlyl-2 = type=http-response,pattern=^https?:\/\/msmarket\.msx\.digitalyili\.com\/gateway\/api\/auth\/.*,requires-body=1,max-size=0,script-path=https://surge.168434.xyz/qx/js/hlyl.js,timeout=30
+
+[MITM]
+hostname = %APPEND% msmarket.msx.digitalyili.com
