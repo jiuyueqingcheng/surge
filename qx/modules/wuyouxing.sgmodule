@@ -1,0 +1,12 @@
+#!name=无忧行签到与每日任务
+#!desc=无忧行 App 每日签到、浏览/点赞/评论任务与待领奖励领取，自动获取 CK，支持密码登录凭据自动重登与 autoLogin 保活（开启重写和 MitM 后打开 App「我的」或任务中心一次即可捕获登录态）。（由 QX 规则转换，原作者 ZenmoFeiShi）
+#!author=ZenmoFeiShi（Surge 转换）
+#!category=签到
+
+[Script]
+wuyouxing-1 = type=http-request,pattern=^https:\/\/app3\.jegotrip\.com\.cn\/api\/userCenter\/v3\/signIn(\?.*)?$,requires-body=1,max-size=0,script-path=https://surge.168434.xyz/qx/js/wuyouxing.js,timeout=30
+wuyouxing-cron-1 = type=cron,cronexp="37 7 * * *",script-path=https://surge.168434.xyz/qx/js/wuyouxing.js,timeout=120,wake-system=1
+wuyouxing-2 = type=http-request,pattern=^https:\/\/app3?\.jegotrip\.com\.cn\/.*,script-path=https://surge.168434.xyz/qx/js/wuyouxing.js,timeout=30
+
+[MITM]
+hostname = %APPEND% app.jegotrip.com.cn, app3.jegotrip.com.cn
