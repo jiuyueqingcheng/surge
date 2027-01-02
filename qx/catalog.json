@@ -660,6 +660,17 @@
   "cron": 1
  },
  {
+  "file": "wuyouxing.sgmodule",
+  "loon": "wuyouxing.plugin",
+  "name": "无忧行签到与每日任务",
+  "category": "签到",
+  "schedule": "每天 07:37",
+  "desc": "无忧行 App 每日签到、浏览/点赞/评论任务与待领奖励领取，自动获取 CK，支持密码登录凭据自动重登与 autoLogin 保活（开启重写和 MitM 后打开 App「我的」或任务中心一次即可捕获登录态）。",
+  "update": "2027-01-01",
+  "rules": 2,
+  "cron": 1
+ },
+ {
   "file": "hlyl.sgmodule",
   "loon": "hlyl.plugin",
   "name": "活力伊利签到",
